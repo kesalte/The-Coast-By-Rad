@@ -1,29 +1,6 @@
 const src = n => `images/${n}.jpg`;
 
 /* ---------- Simple page switching (uses the #hash in the address) ---------- */
-/* ---------- Dish photos (tap a dish to see it). Add more: "Dish name": "file-name-without-.jpg" ---------- */
-const DISH = {
-  "Caramel Macchiato": "featured-caramel-macchiato",
-  "Surfside Nuggets": "food-nuggets",
-  "Saltwater Strings": "food-strings",
-  "Pierside Fish & Chips": "food-fishchips",
-  "Gull's Wing Plate": "food-wings",
-  "Tidal Crunch Calamari": "food-calamari",
-  "Fisherman's Crust": "food-pizza-crust",
-  "Sunset Spice Pepperoni": "food-pizza-pepperoni",
-  "The Coast House Tuyo Special": "food-pizza-tuyo",
-  "Sailor's Crunch": "food-pizza-sailor",
-  "Islander's Choice": "food-pizza-islander",
-  "Crust & Cheese": "food-pizza-cheese",
-  "Pizza Sandbar": "food-pizza-sandbar",
-  "Fisherman's Wharf": "food-pasta-wharf",
-  "Anchor's Rest": "food-pasta-anchor",
-  "Crimson Coast Classic": "food-pasta-crimson"
-};
-function dishPic(n) {
-  return `<div class="ph"><img src="${src(DISH[n])}" alt="${n}" loading="eager" decoding="async"></div>`;
-}
-
 const views = [...document.querySelectorAll('.view')];
 const siteIntro = document.getElementById('siteIntro');
 const heroVideo = document.getElementById('heroVideo');
@@ -625,7 +602,6 @@ const MENU = {
 };
 
 const peso = n => '₱' + n.toLocaleString('en-PH');
-const price = p => Array.isArray(p) ? `${peso(p[0])} / ${peso(p[1])}` : peso(p);
 const FEATURED = [
   { name: "Caramel Macchiato", image: "featured-caramel-macchiato.jpg", tab: "Coffee & Tea", description: "Espresso drink, available hot or iced." },
   { name: "Pierside Fish & Chips", image: "featured-fish-chips.webp", tab: "Bites", description: "A featured café dish. Ask us for preparation and ingredient details." }
@@ -651,14 +627,8 @@ function showTab(name) {
     <div class="group">
       <h3>${g.t}</h3>
       ${g.sub ? `<p class="sub">${g.sub}</p>` : ''}
-      <ul>${g.i.map(([n, p, note]) => DISH[n] ? `
-        <li class="has-photo" data-n="${n}">
-          <div class="menu-dish-photo">${dishPic(n)}</div>
-          <button class="row" type="button" aria-expanded="false"><span><b>${n}</b>${note ? `<small>${note}</small>` : ''}</span><em>${price(p)}</em></button>
-          <div class="item-detail" hidden>
-            <div class="item-detail-copy"><strong>${price(p)}</strong><p>${note ? `Available description / ingredients: ${note}` : g.sub ? `Available details: ${g.sub} Ingredient information is not available yet.` : 'Description and ingredient information is not available yet.'}</p></div>
-          </div>
-        </li>` : `<li class="menu-name-only" data-n="${n}"><span><b>${n}</b>${note ? `<small>${note}</small>` : ''}</span><em>${price(p)}</em></li>`).join('')}
+      <ul>${g.i.map(([n, , note]) => `
+        <li class="menu-name-only" data-n="${n}"><span><b>${n}</b>${note ? `<small>${note}</small>` : ''}</span></li>`).join('')}
       </ul>
     </div>`).join('');
 }
@@ -1071,32 +1041,10 @@ document.addEventListener('click', e => {
   if (i) { lb.innerHTML = `<img src="${i.src}" alt="${i.alt}">`; lb.hidden = false; }
 });
 
-/* ---------- Expand a menu item to show its photo and available details ---------- */
-function togglePic(li) {
-  const detail = li.querySelector('.item-detail');
-  const row = li.querySelector('.row');
-  const wasHidden = detail.hidden;
-  document.querySelectorAll('.item-detail').forEach(item => {
-    item.hidden = true;
-    item.parentElement.querySelector('.row').setAttribute('aria-expanded', 'false');
-  });
-  detail.hidden = !wasHidden;
-  row.setAttribute('aria-expanded', String(wasHidden));
-}
-body.addEventListener('click', e => { const r = e.target.closest('.row'); if (r) togglePic(r.parentElement); });
-
 function openMenuItem(tab, name) {
   showTab(tab);
   const li = [...body.querySelectorAll('li')].find(item => item.dataset.n === name);
-  if (!li) return;
-  const detail = li.querySelector('.item-detail');
-  if (!detail) {
-    li.scrollIntoView({ block: 'center' });
-    return;
-  }
-  detail.hidden = false;
-  li.querySelector('.row').setAttribute('aria-expanded', 'true');
-  li.scrollIntoView({ block: 'center' });
+  if (li) li.scrollIntoView({ block: 'center' });
 }
 
 /* ---------- Rooms: tap a room to see only its photos ---------- */
