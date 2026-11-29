@@ -3,15 +3,25 @@ const src = n => `images/${n}.jpg`;
 /* ---------- Simple page switching (uses the #hash in the address) ---------- */
 /* ---------- Dish photos (tap a dish to see it). Add more: "Dish name": "file-name-without-.jpg" ---------- */
 const DISH = {
-  "Surfside Nuggets": "food-nuggets", "Saltwater Strings": "food-strings", "Pierside Fish & Chips": "food-fishchips",
-  "Gull's Wing Plate": "food-wings", "Tidal Crunch Calamari": "food-calamari",
-  "Fisherman's Crust": "food-pizza-crust", "Sunset Spice Pepperoni": "food-pizza-pepperoni",
-  "The Coast House Tuyo Special": "food-pizza-tuyo", "Sailor's Crunch": "food-pizza-sailor",
-  "Islander's Choice": "food-pizza-islander", "Crust & Cheese": "food-pizza-cheese", "Pizza Sandbar": "food-pizza-sandbar",
-  "Fisherman's Wharf": "food-pasta-wharf", "Anchor's Rest": "food-pasta-anchor", "Crimson Coast Classic": "food-pasta-crimson"
+  "Caramel Macchiato": "featured-caramel-macchiato",
+  "Surfside Nuggets": "food-nuggets",
+  "Saltwater Strings": "food-strings",
+  "Pierside Fish & Chips": "food-fishchips",
+  "Gull's Wing Plate": "food-wings",
+  "Tidal Crunch Calamari": "food-calamari",
+  "Fisherman's Crust": "food-pizza-crust",
+  "Sunset Spice Pepperoni": "food-pizza-pepperoni",
+  "The Coast House Tuyo Special": "food-pizza-tuyo",
+  "Sailor's Crunch": "food-pizza-sailor",
+  "Islander's Choice": "food-pizza-islander",
+  "Crust & Cheese": "food-pizza-cheese",
+  "Pizza Sandbar": "food-pizza-sandbar",
+  "Fisherman's Wharf": "food-pasta-wharf",
+  "Anchor's Rest": "food-pasta-anchor",
+  "Crimson Coast Classic": "food-pasta-crimson"
 };
 function dishPic(n) {
-  return `<div class="ph">${DISH[n] ? `<img src="${src(DISH[n])}" alt="${n}" loading="lazy">` : '<div class="soon">Photo coming soon</div>'}</div>`;
+  return `<div class="ph"><img src="${src(DISH[n])}" alt="${n}" loading="eager" decoding="async"></div>`;
 }
 
 const views = [...document.querySelectorAll('.view')];
@@ -35,7 +45,7 @@ const routeSwapAt = 800;
 
 function syncHeroVideo(viewId) {
   if (!heroVideo) return;
-  if (viewId !== 'home' || reducedMotion.matches) {
+  if (viewId !== 'home' || reducedMotion.matches || (siteIntro && !siteIntro.hidden)) {
     heroVideo.pause();
     return;
   }
@@ -397,6 +407,15 @@ function startPageTransition(updatePage) {
     animateOceanTransition(token, null, false, timestamp));
 }
 
+const oceanTransitionViews = new Set(['menu', 'beds', 'events']);
+
+function shouldAnimateOceanTransition(id) {
+  return oceanTransitionViews.has(id)
+    && activeViewId() !== 'home'
+    && !(id === 'menu' && activeViewId() === 'cafeMenu')
+    && !(id === 'events' && activeViewId() === 'eventInquiry');
+}
+
 function navigateToView(id, afterRoute) {
   const hash = `#${id}`;
   if (!views.some(view => view.id === id)) return;
@@ -412,17 +431,27 @@ function navigateToView(id, afterRoute) {
 
   history.pushState(null, '', hash);
   lastObservedHash = location.hash;
-  startPageTransition(() => {
+  const updatePage = () => {
     route();
     if (afterRoute) afterRoute();
-  });
+  };
+  if (shouldAnimateOceanTransition(id)) startPageTransition(updatePage);
+  else {
+    cancelPageTransition();
+    updatePage();
+  }
 }
 
 function handleLocationChange() {
   const hash = location.hash;
   if (hash === lastObservedHash) return;
   lastObservedHash = hash;
-  startPageTransition(() => route());
+  const id = hash.slice(1);
+  if (shouldAnimateOceanTransition(id)) startPageTransition(() => route());
+  else {
+    cancelPageTransition();
+    route();
+  }
 }
 
 addEventListener('hashchange', handleLocationChange);
@@ -464,6 +493,7 @@ if (siteIntro) {
       if (event.target === siteIntro && event.animationName === 'intro-exit') {
         siteIntro.hidden = true;
         document.body.classList.remove('is-loading');
+        syncHeroVideo(activeViewId());
         if (window.ScrollTrigger) requestAnimationFrame(() => window.ScrollTrigger.refresh());
         refreshInitialLayout();
       }
@@ -472,6 +502,7 @@ if (siteIntro) {
       if (siteIntro.hidden) return;
       siteIntro.hidden = true;
       document.body.classList.remove('is-loading');
+      syncHeroVideo(activeViewId());
       refreshInitialLayout();
     }, 4600);
   }
@@ -596,15 +627,19 @@ const MENU = {
 const peso = n => '₱' + n.toLocaleString('en-PH');
 const price = p => Array.isArray(p) ? `${peso(p[0])} / ${peso(p[1])}` : peso(p);
 const FEATURED = [
-  { name: "Caramel Macchiato", image: "featured-caramel-macchiato.jpg" },
-  { name: "Pierside Fish & Chips", image: "featured-fish-chips.webp" },
-  { name: "The Coast House Tuyo Special", image: "food-pizza-tuyo.jpg" }
+  { name: "Caramel Macchiato", image: "featured-caramel-macchiato.jpg", tab: "Coffee & Tea", description: "Espresso drink, available hot or iced." },
+  { name: "Pierside Fish & Chips", image: "featured-fish-chips.webp", tab: "Bites", description: "A featured café dish. Ask us for preparation and ingredient details." }
 ];
-document.getElementById('featuredItems').innerHTML = FEATURED.map(item => `
+document.getElementById('featuredItems').innerHTML = FEATURED.map(item => {
+  const hasMenuItem = MENU[item.tab].flatMap(group => group.i).some(([name]) => name === item.name);
+  if (!hasMenuItem) throw new Error(`Featured menu item "${item.name}" is missing from its menu category.`);
+  return `
   <article class="featured-card">
-    <figure class="ph featured-photo"><img src="images/${item.image}" alt="${item.name}" loading="lazy"></figure>
+    ${item.image ? `<figure class="ph featured-photo"><img src="images/${item.image}" alt="${item.name}" loading="eager" decoding="async"></figure>` : ''}
     <h4>${item.name}</h4>
-  </article>`).join('');
+    <p class="featured-description">${item.description}</p>
+  </article>`;
+}).join('');
 
 /* ---------- Menu tabs ---------- */
 const tabs = document.getElementById('tabs');
@@ -616,8 +651,14 @@ function showTab(name) {
     <div class="group">
       <h3>${g.t}</h3>
       ${g.sub ? `<p class="sub">${g.sub}</p>` : ''}
-      <ul>${g.i.map(([n, p, note]) => `
-        <li data-n="${n}"><div class="row" tabindex="0" role="button"><span><b>${n}</b>${note ? `<small>${note}</small>` : ''}</span><em>${price(p)}</em></div><div class="pic" hidden>${dishPic(n)}</div></li>`).join('')}
+      <ul>${g.i.map(([n, p, note]) => DISH[n] ? `
+        <li class="has-photo" data-n="${n}">
+          <div class="menu-dish-photo">${dishPic(n)}</div>
+          <button class="row" type="button" aria-expanded="false"><span><b>${n}</b>${note ? `<small>${note}</small>` : ''}</span><em>${price(p)}</em></button>
+          <div class="item-detail" hidden>
+            <div class="item-detail-copy"><strong>${price(p)}</strong><p>${note ? `Available description / ingredients: ${note}` : g.sub ? `Available details: ${g.sub} Ingredient information is not available yet.` : 'Description and ingredient information is not available yet.'}</p></div>
+          </div>
+        </li>` : `<li class="menu-name-only" data-n="${n}"><span><b>${n}</b>${note ? `<small>${note}</small>` : ''}</span><em>${price(p)}</em></li>`).join('')}
       </ul>
     </div>`).join('');
 }
@@ -629,6 +670,7 @@ Object.keys(MENU).forEach(name => {
   tabs.appendChild(b);
 });
 showTab('Breakfast');
+document.getElementById('viewFullMenu').addEventListener('click', () => navigateToView('cafeMenu'));
 
 /* ---------- Rooms ---------- */
 const ROOMS = [
@@ -943,70 +985,79 @@ document.getElementById('reserve').addEventListener('submit', e => {
   document.getElementById('sent').hidden = false;
 });
 
-const tableReservation = document.getElementById('tableReservation');
-const tableDate = document.getElementById('tableDate');
-const tableTime = document.getElementById('tableTime');
-
-tableDate.min = today;
-tableDate.addEventListener('change', () => tableDate.setCustomValidity(''));
-tableTime.addEventListener('change', () => tableTime.setCustomValidity(''));
-
-tableReservation.addEventListener('submit', e => {
+const contactInquiryForm = document.getElementById('contactInquiryForm');
+contactInquiryForm.addEventListener('submit', e => {
   e.preventDefault();
-  if (!tableReservation.reportValidity()) return;
-
-  const d = Object.fromEntries(new FormData(e.target));
-  tableDate.setCustomValidity('');
-  tableTime.setCustomValidity('');
-
-  if (d.date < today) {
-    tableDate.setCustomValidity('Choose today or a future date.');
-    tableDate.reportValidity();
-    return;
-  }
-
-  if (d.date === today) {
-    const now = new Date();
-    const selectedTime = d.time.split(':').map(Number);
-    const selectedMinutes = selectedTime[0] * 60 + selectedTime[1];
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
-    if (selectedMinutes <= currentMinutes) {
-      tableTime.setCustomValidity('Choose a future time.');
-      tableTime.reportValidity();
-      return;
-    }
-  }
-
-  tableDate.setCustomValidity('');
-  tableTime.setCustomValidity('');
-  const text = `Table reservation inquiry\n\nName: ${d.name}\nContact: ${d.contact}\nPreferred date: ${displayDate(d.date)}\nPreferred time: ${d.time}\nGuests: ${d.guests}\nNotes: ${d.notes || '-'}`;
-  location.href = `mailto:business@radventures.ph?subject=${encodeURIComponent('Table reservation inquiry')}&body=${encodeURIComponent(text)}`;
-  document.getElementById('tableSent').hidden = false;
+  if (!contactInquiryForm.reportValidity()) return;
+  const d = Object.fromEntries(new FormData(contactInquiryForm));
+  const text = `Contact Inquiry\n\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\nTopic: ${d.topic}\nPreferred time: ${d.preferredTime}\nNumber of guests: ${d.guests || 'Not specified'}\nNotes: ${d.notes || '-'}`;
+  document.getElementById('contactInquiryStatus').hidden = false;
+  location.href = `mailto:business@radventures.ph?subject=${encodeURIComponent('Contact Inquiry: ' + d.topic)}&body=${encodeURIComponent(text)}`;
 });
 
 /* ---------- Photo mosaics (data-photos="name,name,...") ---------- */
 document.querySelectorAll('.mosaic').forEach(m => {
+  const alt = m.classList.contains('event-gallery') ? 'Event venue at The Coast by RAD' : 'The Coast by RAD';
   m.innerHTML = m.dataset.photos.split(',').map(n =>
-    `<figure class="ph"><img src="${src(n)}" alt="The Coast by RAD" loading="lazy"></figure>`).join('');
+    `<figure class="ph"><img src="${src(n)}" alt="${alt}" loading="lazy"></figure>`).join('');
 });
 
-/* ---------- Photo banner at the top of every inner page ---------- */
-const BANNER = { menu: 'tile-menu', beds: 'tile-beds', events: 'tile-events', faq: 'gallery-05', about: 'gallery-01', contact: 'hero' };
+/* ---------- Photo banner at the top of inner pages ---------- */
+const BANNER = { menu: 'cafe/cafe-03', cafeMenu: 'cafe/cafe-01', beds: 'feature-tiles/stay-property', eventInquiry: 'events/event-02', faq: 'gallery-02' };
 document.querySelectorAll('.page').forEach(p => {
-  const b = document.createElement('div');
-  b.className = `banner ph${p.id === 'faq' ? ' faq-banner' : ''}`;
-  const overlay = 'linear-gradient(180deg,rgba(13,38,51,.18),rgba(13,38,51,.72))';
-  b.style.backgroundImage = `${overlay},url(${src(BANNER[p.id])})`;
-  const bk = document.createElement('a');
-  bk.className = 'back'; bk.href = '#home'; bk.setAttribute('aria-label', 'Back to home'); bk.innerHTML = '&larr;';
-  b.append(bk, p.querySelector('h2'));
-  const lead = p.querySelector('.lead');
-  if (lead) b.append(lead);
   const w = document.createElement('div');
   w.className = 'wrap';
+  if (p.id === 'beds' || p.id === 'events' || p.id === 'about' || p.id === 'contact' || p.id === 'policies') {
+    if (p.id === 'beds') p.classList.add('stay-page');
+    if (p.id === 'policies') p.classList.add('policy-page');
+    w.append(...p.childNodes);
+    p.append(w);
+    return;
+  }
+
+  const b = document.createElement('div');
+  b.className = `banner ph${p.id === 'faq' || p.id === 'policies' ? ' faq-banner' : ''}`;
+  const bk = document.createElement('a');
+  bk.className = 'back'; bk.href = '#home'; bk.setAttribute('aria-label', 'Back to home'); bk.innerHTML = '&larr;';
+  if (p.id === 'faq') {
+    const copy = document.createElement('div');
+    copy.className = 'faq-banner-copy';
+    const kicker = document.createElement('p');
+    kicker.className = 'faq-banner-kicker';
+    kicker.textContent = 'YOUR STAY, MADE SIMPLE';
+    const title = p.querySelector('h2');
+    const description = document.createElement('p');
+    description.className = 'faq-banner-description';
+    description.textContent = 'From check-in to pool hours, find the details you need before you arrive.';
+    copy.append(kicker, title, description);
+
+    const visual = document.createElement('figure');
+    visual.className = 'faq-banner-visual';
+    const image = document.createElement('img');
+    image.src = src(BANNER.faq);
+    image.alt = 'A cozy rattan cabana lounge by the sea';
+    const caption = document.createElement('figcaption');
+    caption.textContent = 'A little peace of mind, before you arrive.';
+    visual.append(image, caption);
+    b.append(bk, copy, visual);
+  } else {
+    const overlay = 'linear-gradient(180deg,rgba(13,38,51,.18),rgba(13,38,51,.72))';
+    if (BANNER[p.id]) b.style.backgroundImage = `${overlay},url(${src(BANNER[p.id])})`;
+    b.append(bk, p.querySelector('h2'));
+    const lead = p.querySelector('.lead');
+    if (lead) b.append(lead);
+  }
   w.append(...p.childNodes);
   p.append(b, w);
 });
+
+const policyTabs = [...document.querySelectorAll('.policy-tabs button')];
+const policyPanels = [...document.querySelectorAll('.policy-panel')];
+policyTabs.forEach(button => button.addEventListener('click', () => {
+  const selectedPanel = button.getAttribute('aria-controls');
+  policyTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+  policyPanels.forEach(panel => { panel.hidden = panel.id !== selectedPanel; });
+}));
 
 /* ---------- Click a photo to enlarge it ---------- */
 const lb = document.createElement('div');
@@ -1020,14 +1071,33 @@ document.addEventListener('click', e => {
   if (i) { lb.innerHTML = `<img src="${i.src}" alt="${i.alt}">`; lb.hidden = false; }
 });
 
-/* ---------- Tap a dish to show or hide its photo ---------- */
+/* ---------- Expand a menu item to show its photo and available details ---------- */
 function togglePic(li) {
-  const p = li.querySelector('.pic'), wasHidden = p.hidden;
-  document.querySelectorAll('.pic').forEach(x => x.hidden = true);
-  p.hidden = !wasHidden;
+  const detail = li.querySelector('.item-detail');
+  const row = li.querySelector('.row');
+  const wasHidden = detail.hidden;
+  document.querySelectorAll('.item-detail').forEach(item => {
+    item.hidden = true;
+    item.parentElement.querySelector('.row').setAttribute('aria-expanded', 'false');
+  });
+  detail.hidden = !wasHidden;
+  row.setAttribute('aria-expanded', String(wasHidden));
 }
 body.addEventListener('click', e => { const r = e.target.closest('.row'); if (r) togglePic(r.parentElement); });
-body.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('row')) e.target.click(); });
+
+function openMenuItem(tab, name) {
+  showTab(tab);
+  const li = [...body.querySelectorAll('li')].find(item => item.dataset.n === name);
+  if (!li) return;
+  const detail = li.querySelector('.item-detail');
+  if (!detail) {
+    li.scrollIntoView({ block: 'center' });
+    return;
+  }
+  detail.hidden = false;
+  li.querySelector('.row').setAttribute('aria-expanded', 'true');
+  li.scrollIntoView({ block: 'center' });
+}
 
 /* ---------- Rooms: tap a room to see only its photos ---------- */
 const rm = document.createElement('div');
@@ -1052,15 +1122,7 @@ roomList.addEventListener('click', e => {
 
 /* ---------- Search: menu items, rooms, FAQs and pages ---------- */
 function goDish(tab, n) {
-  navigateToView('menu', () => {
-    showTab(tab);
-    const li = [...body.querySelectorAll('li')].find(x => x.dataset.n === n);
-    if (!li) return;
-    li.querySelector('.pic').hidden = false;
-    li.scrollIntoView({ block: 'center' });
-    li.classList.add('hit');
-    setTimeout(() => li.classList.remove('hit'), 1800);
-  });
+  navigateToView('cafeMenu', () => openMenuItem(tab, n));
 }
 const FAQS = [...document.querySelectorAll('#faq details')];
 const INDEX = [
@@ -1070,6 +1132,8 @@ const INDEX = [
   ...FAQS.map(d => ({ t: d.querySelector('summary').textContent, s: 'FAQs & Policies', k: d.textContent,
     go: () => navigateToView('faq', () => { FAQS.forEach(x => x.open = x === d); d.scrollIntoView({ block: 'center' }); }) })),
   { t: 'Events and reservations', s: 'Page', k: 'event party birthday wedding book reserve', go: () => navigateToView('events') },
+  { t: 'Policies & Terms', s: 'Page', k: 'guest policies cancellation deposit check in safety', go: () => navigateToView('policies') },
+  { t: 'FAQs', s: 'Page', k: 'frequently asked questions breakfast check in pool', go: () => navigateToView('faq') },
   { t: 'Contact us', s: 'Page', k: 'phone email address facebook instagram social', go: () => navigateToView('contact') },
   { t: 'About us', s: 'Page', k: 'story gallery photos', go: () => navigateToView('about') }
 ];
@@ -1106,7 +1170,7 @@ const revealGroups = [
   ['.banner h2,.page>.wrap>.lead,.page>.wrap>h3,.gallery-heading', 'text'],
   ['.featured-card,.room,.contact-grid>div,.discover-card', 'card'],
   ['.mosaic figure', 'image'],
-  ['#faq .wrap>details,.table-inquiry', 'panel']
+  ['#faq .wrap>details', 'panel']
 ];
 
 const revealObserver = 'IntersectionObserver' in window && !reducedMotion.matches
@@ -1168,7 +1232,7 @@ reducedMotion.addEventListener('change', () => syncPageAnimations(activeViewId()
 
 document.addEventListener('click', event => {
   if (reducedMotion.matches || !(event.target instanceof Element)) return;
-  const target = event.target.closest('.btn,.nav-book,.site-nav>a:not(.nav-book),.search-toggle,.menu-toggle,.tile,.experience-card,.discover-card,.gallery-item,.mosaic figure,footer .social a');
+  const target = event.target.closest('.btn,.nav-book,.site-nav>a:not(.nav-book),.search-toggle,.menu-toggle,.experience-card,.discover-card,.gallery-item,.mosaic figure,footer .social a');
   if (!target) return;
 
   const bounds = target.getBoundingClientRect();

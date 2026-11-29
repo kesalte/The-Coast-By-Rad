@@ -8,8 +8,8 @@
 <link rel="preload" href="fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/journey.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=44">
+<link rel="stylesheet" href="css/journey.css?v=3">
 </head>
 <body>
 
@@ -29,10 +29,10 @@
 <header class="site-header">
   <a class="brand" href="#home" aria-label="The Coast by RAD home"><img src="images/brand-logo.png" alt="The Coast by RAD"></a>
   <nav class="site-nav" id="primaryNav" aria-label="Main navigation">
-    <a href="#faq">FAQs &amp; Policies</a>
     <a href="#about">About Us</a>
     <a href="#contact">Contact Us</a>
-    <a class="nav-book" href="#beds">Book a stay</a>
+    <a href="#faq">FAQs</a>
+    <a href="#policies">Policies &amp; Terms</a>
   </nav>
   <div class="header-tools">
     <button class="search-toggle" id="searchBtn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg></button>
@@ -47,16 +47,15 @@
       <video class="home-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="images/hero.jpg" aria-hidden="true">
         <source src="images/hero-video.mp4" type="video/mp4">
       </video>
-      <span class="temporary-video" aria-hidden="true">Temporary video</span>
       <div>
         <p class="hero-eyebrow">The coast of Talisay</p>
         <h1>The Coast<small>by RAD</small></h1>
         <p class="tag">Stay by the sea &bull; Celebrate by the shore &bull; Savor every moment</p>
         <div class="actions hero-actions"><a class="btn" href="#events">Plan an event</a><a class="btn ghost" href="#beds">See the rooms</a></div>
         <div class="tiles">
-          <a class="tile ph" href="#menu"><img src="images/tile-menu.jpg" alt="The café"><span>Café</span></a>
-          <a class="tile ph" href="#beds"><img src="images/tile-beds.jpg" alt="A guest room"><span>Stay</span></a>
-          <a class="tile ph" href="#events"><img src="images/tile-events.jpg" alt="The event hall"><span>Events</span></a>
+          <a class="tile ph" href="#menu"><img src="images/cafe/cafe-03.jpg" alt="The café interior with dining tables and greenery"><span>Café</span></a>
+          <a class="tile ph" href="#beds"><img src="images/feature-tiles/stay-property.jpg" alt="The Coast house and swimming pool"><span>Stay</span></a>
+          <a class="tile ph" href="#events"><img src="images/feature-tiles/event-hall.jpg" alt="The event hall set for a seaside gathering"><span>Events</span></a>
         </div>
       </div>
     </div>
@@ -85,7 +84,7 @@
         </article>
         <article class="chapter" data-chapter="2" aria-labelledby="ch-stay">
           <div class="chapter-copy">
-            <span class="card-echo card-echo--stay" aria-hidden="true"><img src="images/tile-beds.jpg" alt=""><i>Stay</i></span>
+            <span class="card-echo card-echo--stay" aria-hidden="true"><img src="images/feature-tiles/stay-property.jpg" alt=""><i>Stay</i></span>
             <p class="chapter-no"><span>03</span>The Stay</p>
             <h2 id="ch-stay">Unhurried stays by the shore.</h2>
             <p class="chapter-lead">Settle into a relaxed room just moments from the shore &mdash; stay room-only or add breakfast, and give yourself the freedom to do nothing at all.</p>
@@ -95,7 +94,7 @@
         </article>
         <article class="chapter" data-chapter="3" aria-labelledby="ch-cafe">
           <div class="chapter-copy">
-            <span class="card-echo card-echo--cafe" aria-hidden="true"><img src="images/tile-menu.jpg" alt=""><i>Caf&eacute;</i></span>
+            <span class="card-echo card-echo--cafe" aria-hidden="true"><img src="images/cafe/cafe-03.jpg" alt=""><i>Caf&eacute;</i></span>
             <p class="chapter-no"><span>04</span>The Caf&eacute;</p>
             <h2 id="ch-cafe">Coffee worth lingering over.</h2>
             <p class="chapter-lead">Long lunches, sunset cocktails and coffee worth lingering over &mdash; a caf&eacute; made for unhurried days beside the sea.</p>
@@ -105,7 +104,7 @@
         </article>
         <article class="chapter" data-chapter="4" aria-labelledby="ch-events">
           <div class="chapter-copy">
-            <span class="card-echo card-echo--events" aria-hidden="true"><img src="images/tile-events.jpg" alt=""><i>Events</i></span>
+            <span class="card-echo card-echo--events" aria-hidden="true"><img src="images/feature-tiles/event-hall.jpg" alt=""><i>Events</i></span>
             <p class="chapter-no"><span>05</span>The Events</p>
             <h2 id="ch-events">Seaside celebrations &amp; gatherings.</h2>
             <p class="chapter-lead">From intimate celebrations to milestone gatherings, create a memorable occasion in a bright coastal setting shaped around your guests.</p>
@@ -126,40 +125,86 @@
         <div class="journey-loading" id="journeyLoading" aria-hidden="true">Loading the coast</div>
       </div>
     </section>
+    <section class="guest-reviews" aria-labelledby="guestReviewsTitle">
+      <div class="guest-reviews-inner">
+        <p class="reviews-eyebrow">Guest Reviews</p>
+        <h2 id="guestReviewsTitle">Words from our guests</h2>
+        <div class="reviews-grid">
+          <figure class="review-card"><img src="images/guest-reviews/genevieve.png" alt="Google guest review by Genevieve Journales" loading="lazy"></figure>
+          <figure class="review-card"><img src="images/guest-reviews/isi.png" alt="Google guest review by Isi" loading="lazy"></figure>
+          <figure class="review-card"><img src="images/guest-reviews/julie-ann.png" alt="Google guest review by Julie Ann Villaluz" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="closing-cta" aria-labelledby="closingCtaTitle">
+      <div class="closing-cta-inner">
+        <p class="closing-kicker">The Coast by RAD</p>
+        <h2 id="closingCtaTitle">Your place for a<br>memorable escape</h2>
+        <p>We look forward to welcoming you.</p>
+        <div class="actions">
+          <a class="btn" href="#beds">See the rooms</a>
+          <a class="btn ghost" href="#events">Plan an event</a>
+          <a class="btn ghost" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- MENU -->
   <section class="view page" id="menu" hidden>
     <h2>Café</h2>
     <p class="lead">Long lunches, sunset cocktails, and coffee worth lingering over—discover a café made for unhurried days beside the sea.</p>
+    <section class="cafe-intro">
+      <div class="cafe-intro-copy">
+        <p class="section-kicker">Fresh from the coast</p>
+        <h3>A taste by the coast</h3>
+        <p>Settle in for comforting café favorites, fresh bites, and a good cup of coffee, all served at an easy seaside pace.</p>
+        <button class="btn" id="viewFullMenu" type="button">View full menu</button>
+      </div>
+      <figure class="cafe-featured-highlight">
+        <img src="images/cafe/cafe-01.jpg" alt="The café's seaside terrace and beachfront seating" loading="eager" decoding="async">
+        <figcaption><span>At The Coast</span><strong>Seaside dining, at an easy pace</strong></figcaption>
+      </figure>
+    </section>
     <section class="featured-menu">
-      <h3>Featured drinks &amp; food</h3>
+      <h3>Best sellers</h3>
       <div class="featured-grid" id="featuredItems"></div>
     </section>
-    <h3 class="menu-heading">Full menu</h3>
-    <p class="note hint">Tap any dish to see its photo.</p>
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div id="menuBody"></div>
-    <section class="table-inquiry">
-      <h3>Table reservation inquiry</h3>
-      <p class="note">Send us your preferred date and time. Your request is an inquiry only and is subject to availability and confirmation.</p>
-      <form id="tableReservation">
-        <label>Full name<input name="name" autocomplete="name" required></label>
-        <label>Phone or email<input name="contact" autocomplete="email" required></label>
-        <label>Preferred date<input id="tableDate" type="date" name="date" required></label>
-        <label>Preferred time<input id="tableTime" type="time" name="time" required></label>
-        <label>Number of guests<input type="number" name="guests" min="1" max="30" required></label>
-        <label class="wide">Notes<textarea name="notes" rows="3"></textarea></label>
-        <button class="btn wide" type="submit">Send table reservation inquiry</button>
-        <p class="note wide" id="tableSent" hidden>Your email app should open with your inquiry. Your table is not reserved until confirmed by The Coast by RAD.</p>
-      </form>
+    <section class="cafe-gallery-section">
+      <h3>From our café</h3>
+      <div class="mosaic cafe-gallery" data-photos="cafe/cafe-01,cafe/cafe-02,cafe/cafe-03,cafe/cafe-04,cafe/cafe-05,cafe/cafe-06,cafe/cafe-07,cafe/cafe-08,cafe/cafe-09" aria-label="Photos of the café and seaside terrace"></div>
+    </section>
+    <section class="cafe-cta">
+      <h3>Planning a group dinner or celebration?</h3>
+      <p>Talk with our team and let us help you plan a relaxed gathering by the coast.</p>
+      <a class="btn" href="#contact">Contact us</a>
+    </section>
+  </section>
+
+  <!-- FULL CAFE MENU -->
+  <section class="view page" id="cafeMenu" hidden>
+    <h2>Full Café Menu</h2>
+    <p class="lead">Browse the café's food and drinks by category.</p>
+    <a class="btn ghost cafe-menu-back" href="#menu">&larr; Back to Café</a>
+    <section class="cafe-full-menu" id="fullMenu">
+      <h3 class="menu-heading">Explore the menu</h3>
+      <p class="note hint">Select a pictured item to view its details.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
+      <div id="menuBody"></div>
     </section>
   </section>
 
   <!-- BEDS -->
   <section class="view page" id="beds" hidden>
+    <a class="stay-back" href="#home" aria-label="Back to homepage">&larr;</a>
     <h2>Stay</h2>
     <p class="lead">Settle into a relaxed room just moments from the shore &mdash; stay room-only or add breakfast, and give yourself the freedom to do nothing at all.</p>
+    <section class="stay-benefits" aria-label="Stay amenities">
+      <article><h3>Complimentary Breakfast</h3><p>Served daily from 7:00 AM &ndash; 10:00 AM</p></article>
+      <article><h3>Family-Friendly Stay</h3><p>Children aged 0&ndash;6 stay free</p></article>
+      <article><h3>Non-Smoking Rooms</h3><p>Smoke-free indoor rooms</p></article>
+      <article><h3>Regular Housekeeping</h3><p>Room refresh every 5 days</p></article>
+    </section>
     <div class="stay-search">
       <form id="roomSearch">
         <label>Check-in<input id="stayCheckIn" name="checkIn" type="date" required></label>
@@ -177,6 +222,11 @@
     </div>
     <div class="rooms" id="rooms"></div>
     <p class="note" id="roomNoResults" hidden>No listed room fits that guest count. Contact us and we can discuss your stay.</p>
+    <section class="stay-good-to-know" aria-label="More information">
+      <p>Good to know</p>
+      <h3>Policies &amp; terms</h3>
+      <a class="btn ghost" href="#policies">View here</a>
+    </section>
     <p class="note">Check-in 2:00 PM, check-out 12:00 NN. A 50% deposit secures a direct booking. Extra adults are &#8369;500 per night (room only) or &#8369;825 with breakfast; children 0&ndash;6 stay free on existing beds.</p>
     <div class="actions">
       <a class="btn ghost" href="tel:+639661922068">Call +63 966 192 2068</a>
@@ -223,25 +273,115 @@
   <section class="view page" id="events" hidden>
     <h2>Events</h2>
     <p class="lead">From intimate celebrations to milestone gatherings, create a memorable occasion in a bright coastal setting shaped around your guests.</p>
-    <div class="mosaic" data-photos="tile-events,gallery-20,gallery-04,gallery-02,gallery-05"></div>
-    <p class="note">Ask us about current event packages, inclusions, and availability. Details are shared upon inquiry.</p>
-    <form id="reserve">
-      <label>Full name<input name="name" required></label>
-      <label>Phone or email<input name="contact" required></label>
-      <label>Type of event
-        <select name="type"><option>Birthday</option><option>Wedding</option><option>Corporate</option><option>Reunion</option><option>Other</option></select>
-      </label>
-      <label>Preferred date<input type="date" name="date" required></label>
-      <label>Number of guests<input type="number" name="guests" min="1" required></label>
-      <label class="wide">Notes<textarea name="notes" rows="4"></textarea></label>
-      <button class="btn wide" type="submit">Send reservation inquiry</button>
-      <p class="note wide" id="sent" hidden>Thank you. Your email app should open with your event inquiry. If it does not, email business@radventures.ph or call +63 966 192 2068.</p>
-    </form>
+    <section class="event-intro" aria-labelledby="eventIntroTitle">
+      <div class="event-intro-copy">
+        <p class="event-kicker">Your occasions</p>
+        <h3 id="eventIntroTitle">Celebrations &amp; gatherings by the coast</h3>
+        <p>Bring family, friends, or colleagues together in a welcoming coastal setting. Our team can help you explore arrangements for your occasion, from an intimate gathering to a larger celebration.</p>
+        <p>Share your preferred date and group size, and we'll get back to you with current availability and details.</p>
+        <a class="btn" href="#eventInquiry">Send an inquiry</a>
+      </div>
+      <figure class="event-featured"><img src="images/events/event-02.jpg" alt="Bright function room set with tables at The Coast by RAD" loading="eager"></figure>
+    </section>
+    <section class="event-options" aria-labelledby="eventOptionsTitle">
+      <h3 id="eventOptionsTitle">Occasions to inquire about</h3>
+      <div class="event-options-grid">
+        <article><h4>Birthdays</h4><p>Tell us about your birthday gathering and preferred date so the team can discuss possible arrangements.</p><p><strong>Inclusions:</strong> Availability, setup, and inclusions are confirmed upon inquiry.</p></article>
+        <article><h4>Weddings</h4><p>Share your wedding plans and group size to ask about available arrangements.</p><p><strong>Inclusions:</strong> Availability, setup, and inclusions are confirmed upon inquiry.</p></article>
+        <article><h4>Corporate gatherings</h4><p>Ask the team about current options for a company gathering or function.</p><p><strong>Inclusions:</strong> Availability, setup, and inclusions are confirmed upon inquiry.</p></article>
+        <article><h4>Reunions &amp; other gatherings</h4><p>Share the occasion, preferred date, and group size to discuss possible arrangements.</p><p><strong>Inclusions:</strong> Availability, setup, and inclusions are confirmed upon inquiry.</p></article>
+      </div>
+    </section>
+    <section class="event-gallery-section" aria-labelledby="eventGalleryTitle">
+      <h3 id="eventGalleryTitle">A setting for memorable occasions</h3>
+      <div class="mosaic event-gallery" data-photos="events/event-01,events/event-03,events/event-04,events/event-05,events/event-06,events/event-07,events/event-08,events/event-09,events/event-10,events/event-11"></div>
+    </section>
+    <section class="event-good-to-know" aria-labelledby="eventGoodToKnowTitle">
+      <div><p>Good to know</p><h3 id="eventGoodToKnowTitle">Policies &amp; terms</h3></div>
+      <p>Event availability, setup, and inclusions are confirmed with our team after inquiry.</p>
+      <a class="event-policy-link" href="#policies">View here <span aria-hidden="true">&rarr;</span></a>
+    </section>
+  </section>
+
+  <!-- EVENT INQUIRY -->
+  <section class="view page" id="eventInquiry" hidden>
+    <h2>Send an inquiry</h2>
+    <p class="lead">Tell us a little about your occasion and we'll follow up with current availability and arrangements.</p>
+    <div class="reservation-inquiry-page">
+      <a class="btn ghost event-inquiry-back" href="#events">&larr; Back to Events</a>
+      <h3>Tell us about your gathering</h3>
+      <form id="reserve">
+        <label>Full name<input name="name" required></label>
+        <label>Phone or email<input name="contact" required></label>
+        <label>Type of event
+          <select name="type"><option>Birthday</option><option>Wedding</option><option>Corporate</option><option>Reunion</option><option>Other</option></select>
+        </label>
+        <label>Preferred date<input type="date" name="date" required></label>
+        <label>Number of guests<input type="number" name="guests" min="1" required></label>
+        <label class="wide">Notes<textarea name="notes" rows="4"></textarea></label>
+        <button class="btn wide" type="submit">Send inquiry</button>
+        <p class="note wide" id="sent" hidden>Thank you. Your email app should open with your event inquiry. If it does not, email business@radventures.ph or call +63 966 192 2068.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- POLICIES -->
+  <section class="view page" id="policies" hidden>
+    <a class="policy-back" href="#home" aria-label="Back to home">&larr;</a>
+    <h2>Policies &amp; Terms</h2>
+    <p class="lead">Please review the current guest policies below. Contact The Coast by RAD if you need clarification before booking.</p>
+    <nav class="policy-tabs" aria-label="Policy categories">
+      <button type="button" aria-pressed="true" aria-controls="policy-guest">Guest Information</button>
+      <button type="button" aria-pressed="false" aria-controls="policy-dining">Dining &amp; Breakfast</button>
+      <button type="button" aria-pressed="false" aria-controls="policy-room">Room Policies</button>
+      <button type="button" aria-pressed="false" aria-controls="policy-reservations">Reservations &amp; Payments</button>
+      <button type="button" aria-pressed="false" aria-controls="policy-family">Guest &amp; Family Policies</button>
+      <button type="button" aria-pressed="false" aria-controls="policy-amenities">Amenities &amp; Pool</button>
+      <button type="button" aria-pressed="false" aria-controls="policy-safety">Safety &amp; Security</button>
+      <button type="button" aria-pressed="false" aria-controls="policy-guidelines">General Property Guidelines</button>
+    </nav>
+    <div class="policy-panels">
+      <section class="policy-panel" id="policy-guest" aria-labelledby="policy-guest-title">
+        <h3 id="policy-guest-title">Guest Information</h3>
+        <article><h4>Check-In &amp; Check-Out</h4><ul><li>Check-in time: 2:00 PM.</li><li>Check-out time: 12:00 NN.</li><li>Early check-in and late check-out depend on room availability and may carry an additional fee.</li></ul></article>
+        <article><h4>Guest Identification</h4><ul><li>All guests must present a valid government-issued ID at check-in.</li><li>Foreign nationals must present an original passport and proof of legal entry or immigration status.</li></ul></article>
+      </section>
+      <section class="policy-panel" id="policy-dining" aria-labelledby="policy-dining-title" hidden>
+        <h3 id="policy-dining-title">Dining &amp; Breakfast</h3>
+        <article><h4>Breakfast</h4><ul><li>Complimentary breakfast is served daily from 7:00 AM to 10:00 AM at the café hall.</li></ul></article>
+        <article><h4>Outside Food &amp; Drinks</h4><ul><li>Outside food and drinks in dining areas are not allowed or may be subject to a corkage fee.</li></ul></article>
+      </section>
+      <section class="policy-panel" id="policy-room" aria-labelledby="policy-room-title" hidden>
+        <h3 id="policy-room-title">Room Policies</h3>
+        <article><h4>Smoking &amp; Vaping</h4><ul><li>Smoking and vaping are not allowed in rooms or enclosed guest areas.</li><li>Outdoor smoking areas are provided.</li></ul></article>
+        <article><h4>Quiet Hours</h4><ul><li>Quiet hours are from 10:00 PM to 7:00 AM.</li></ul></article>
+      </section>
+      <section class="policy-panel" id="policy-reservations" aria-labelledby="policy-reservations-title" hidden>
+        <h3 id="policy-reservations-title">Reservations &amp; Payments</h3>
+        <article><h4>Deposits, Cancellations &amp; Rebooking</h4><ul><li>Direct bookings require a 50% deposit, with the balance paid on arrival.</li><li>Deposits are non-refundable. Cancellations made at least 14 days before check-in receive credit for a stay within 90 days.</li><li>Rebooking at least 14 days before check-in is free, subject to availability. Within 14 days, a ₱1,000 rebooking fee applies.</li><li>Typhoon and other force majeure cases receive free date changes with credit valid for 90 days.</li><li>Bookings made through travel sites follow that platform's policy.</li></ul></article>
+      </section>
+      <section class="policy-panel" id="policy-family" aria-labelledby="policy-family-title" hidden>
+        <h3 id="policy-family-title">Guest &amp; Family Policies</h3>
+        <article><h4>Children &amp; Pets</h4><ul><li>Children ages 0–6 stay free on existing beds, up to 2 per room.</li><li>Guests ages 7 and up are charged as extra adults.</li><li>Pets require advance approval.</li></ul></article>
+      </section>
+      <section class="policy-panel" id="policy-amenities" aria-labelledby="policy-amenities-title" hidden>
+        <h3 id="policy-amenities-title">Amenities &amp; Pool</h3>
+        <article><h4>Pool Use</h4><ul><li>The pool is open to registered guests from 7:00 AM to 10:00 PM.</li><li>There is no lifeguard on duty. Children must be supervised by an adult at all times.</li></ul></article>
+      </section>
+      <section class="policy-panel" id="policy-safety" aria-labelledby="policy-safety-title" hidden>
+        <h3 id="policy-safety-title">Safety &amp; Security</h3>
+        <article><h4>Security Deposit</h4><ul><li>A refundable ₱1,000 deposit per room is collected at check-in.</li><li>The deposit is returned in full after a routine room inspection.</li></ul></article>
+      </section>
+      <section class="policy-panel" id="policy-guidelines" aria-labelledby="policy-guidelines-title" hidden>
+        <h3 id="policy-guidelines-title">General Property Guidelines</h3>
+        <article><h4>Need More Information?</h4><ul><li>Please contact The Coast by RAD if you need clarification about a policy before booking.</li></ul></article>
+      </section>
+    </div>
   </section>
 
   <!-- FAQ -->
   <section class="view page" id="faq" hidden>
-    <h2>FAQs &amp; Guest Policies</h2>
+    <h2>FAQs</h2>
     <details open><summary>What time are check-in and check-out?</summary><p>Check-in is at 2:00 PM and check-out is at 12:00 NN. Early check-in or late check-out depends on availability and may carry a fee.</p></details>
     <details><summary>Is breakfast included?</summary><p>Yes. Complimentary breakfast is served daily from 7:00 AM to 10:00 AM at the café hall.</p></details>
     <details><summary>How do deposits and cancellations work?</summary><p>Direct bookings need a 50% deposit, with the balance paid on arrival. Deposits are non-refundable, but if you cancel at least 14 days before check-in, the deposit becomes credit for a stay within 90 days. Bookings made through travel sites follow that platform's policy.</p></details>
@@ -254,24 +394,59 @@
 
   <!-- ABOUT -->
   <section class="view page" id="about" hidden>
-    <h2>About The Coast by RAD</h2>
-    <p class="lead">The Coast by RAD is a beachfront boutique bed and breakfast and café located in San Jose, Talisay, Camarines Norte.</p>
-    <p>Established through the owner's passion for coffee, entrepreneurship, and coastal living, the business has grown from a private residence for personal gatherings into a destination offering accommodation, dining, and event services.</p>
-    <p>With its beachfront setting and welcoming atmosphere, The Coast by RAD provides guests with an opportunity to enjoy comfortable stays, café offerings, and meaningful gatherings. Its goal is to bring together the convenience of accommodation, the enjoyment of dining, and the appeal of coastal relaxation in one place.</p>
+    <section class="about-hero" aria-labelledby="aboutTitle">
+      <div class="about-hero-copy">
+        <p class="about-kicker"><span>Our story</span><span>San Jose, Talisay</span></p>
+        <h2 id="aboutTitle">About <em>Us</em></h2>
+        <p class="about-hero-tagline">A place to slow down, gather, and feel closer to the sea.</p>
+        <p class="about-hero-lead">The Coast by RAD is a beachfront boutique bed and breakfast and caf&eacute; in San Jose, Talisay, Camarines Norte.</p>
+        <a class="about-hero-link" href="#events">Explore the Coast <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="about-hero-visual" role="group" aria-label="Scenes from The Coast by RAD">
+        <figure class="about-hero-image about-hero-image--main">
+          <img src="images/journey/terrace-gold-sm.webp" alt="Golden-hour seating beside the sea at The Coast by RAD" loading="eager" decoding="async">
+          <figcaption>Slow down by the shore</figcaption>
+        </figure>
+        <figure class="about-hero-image about-hero-image--detail">
+          <img src="images/journey/sign-dusk-sm.webp" alt="The Coast by RAD sign glowing at dusk" loading="lazy" decoding="async">
+        </figure>
+        <div class="about-hero-seal" aria-hidden="true"><span>Stay</span><span>Celebrate</span><span>Savor</span></div>
+        <p class="about-hero-location"><span aria-hidden="true">&bull;</span> Camarines Norte, Philippines</p>
+      </div>
+    </section>
+    <section class="about-story" aria-labelledby="aboutStoryTitle">
+      <div class="about-story-heading">
+        <p class="about-story-kicker">A little about our beginnings</p>
+        <h3 id="aboutStoryTitle">A homegrown escape, shaped by the sea.</h3>
+      </div>
+      <div class="about-story-copy">
+        <p>Established through the owner's passion for coffee, entrepreneurship, and coastal living, the business has grown from a private residence for personal gatherings into a destination offering accommodation, dining, and event services.</p>
+        <p>With its beachfront setting and welcoming atmosphere, The Coast by RAD brings together comfortable stays, café offerings, and meaningful gatherings in one place.</p>
+      </div>
+    </section>
     <section class="about-discover">
       <h2>Discover the Coast</h2>
       <p class="lead">Explore the different experiences available at The Coast by RAD.</p>
       <div class="discover-grid">
-        <a class="discover-card" href="#menu"><h3>Café</h3><p>Discover the café's selection of coffee, food, and beverages, offering guests a place to enjoy good food in a beachfront setting.</p></a>
-        <a class="discover-card" href="#beds"><h3>Stay</h3><p>Enjoy comfortable accommodations suited to different guest needs, from Deluxe Rooms and Family Rooms to the Master Suite.</p></a>
-        <a class="discover-card" href="#events"><h3>Events</h3><p>Make special occasions more memorable with spaces designed for private gatherings, celebrations, and other events.</p></a>
+        <a class="discover-card" href="#menu">
+          <span class="discover-card-visual"><img src="images/journey/cafe-glass-sm.webp" alt="" loading="lazy" decoding="async"><span class="discover-card-label">01 &mdash; Savor</span></span>
+          <span class="discover-card-content"><span class="discover-card-kicker">Good food, no hurry</span><h3>Caf&eacute;</h3><span class="discover-card-description">Coffee, fresh bites, and a beachfront table to make the moment last.</span><span class="discover-card-link">Explore the caf&eacute; <span aria-hidden="true">&rarr;</span></span></span>
+        </a>
+        <a class="discover-card" href="#beds">
+          <span class="discover-card-visual"><img src="images/journey/room-blue-sm.webp" alt="" loading="lazy" decoding="async"><span class="discover-card-label">02 &mdash; Stay</span></span>
+          <span class="discover-card-content"><span class="discover-card-kicker">Wake up by the coast</span><h3>Stay</h3><span class="discover-card-description">Find your own kind of comfort, from a relaxed room to a family stay.</span><span class="discover-card-link">See the rooms <span aria-hidden="true">&rarr;</span></span></span>
+        </a>
+        <a class="discover-card" href="#events">
+          <span class="discover-card-visual"><img src="images/journey/hall-chandelier-sm.webp" alt="" loading="lazy" decoding="async"><span class="discover-card-label">03 &mdash; Celebrate</span></span>
+          <span class="discover-card-content"><span class="discover-card-kicker">Gather by the sea</span><h3>Events</h3><span class="discover-card-description">Bring your people together for a celebration worth remembering.</span><span class="discover-card-link">Plan an event <span aria-hidden="true">&rarr;</span></span></span>
+        </a>
       </div>
     </section>
     <section class="about-gallery" id="aboutGallery" aria-labelledby="galleryTitle">
       <div class="about-gallery-header">
         <div>
-          <p class="gallery-eyebrow">Moments at The Coast</p>
           <h3 class="gallery-heading" id="galleryTitle">Gallery</h3>
+          <p class="gallery-eyebrow">Moments at The Coast</p>
         </div>
         <div class="gallery-progress-wrap">
           <p class="gallery-hint">Scroll to explore the photographs</p>
@@ -286,15 +461,69 @@
 
   <!-- CONTACT -->
   <section class="view page" id="contact" hidden>
-    <h2>Contact us</h2>
-    <p class="lead">We would love to hear from you.</p>
+    <section class="contact-hero" aria-labelledby="contactPageTitle">
+      <div class="contact-hero-copy">
+        <p class="contact-kicker"><span>Let's connect</span><span>San Jose, Talisay</span></p>
+        <h2 id="contactPageTitle">Contact <em>Us</em></h2>
+        <p class="contact-hero-lead">Have a question, planning a visit, or ready to celebrate? We'd love to hear from you.</p>
+      </div>
+      <figure class="contact-hero-photo">
+        <img src="images/journey/sea-terrace-sm.webp" alt="The Coast by RAD's seaside terrace and beachfront" loading="eager" decoding="async">
+        <figcaption>We're here by the sea</figcaption>
+      </figure>
+    </section>
+    <div class="contact-main">
+      <section class="contact-details" aria-labelledby="contactDetailsTitle">
+        <p class="contact-section-kicker">Get in touch</p>
+        <h3 id="contactDetailsTitle">The Coast by RAD</h3>
     <dl class="contact-grid">
       <div><dt><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>Address</dt><dd><a href="https://maps.google.com/?q=Purok+2%2C+Pres.+Cory+Aquino+Blvd%2C+San+Jose%2C+Talisay%2C+Camarines+Norte+4602" target="_blank" rel="noopener">Purok 2, Pres. Cory Aquino Blvd, San Jose, Talisay, Camarines Norte 4602</a></dd></div>
       <div><dt><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2.8 10 7.6 8.1 9.5a15.5 15.5 0 0 0 6.4 6.4l1.9-1.9 4.8 2.8-.7 3.4c-.2.9-1 1.5-1.9 1.5C10.1 21.7 2.3 13.9 2.3 5.4c0-.9.6-1.7 1.5-1.9l3.4-.7Z"/></svg>Phone</dt><dd><a href="tel:+639661922068">+63 966 192 2068</a></dd></div>
       <div><dt><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Email</dt><dd><a href="mailto:business@radventures.ph">business@radventures.ph</a></dd></div>
       <div><dt>Café hours</dt><dd>To be confirmed</dd></div>
-      <div><dt>Social</dt><dd class="social"><a href="https://www.facebook.com/share/18sax9fRLp/" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/thecoastbyrad" target="_blank" rel="noopener">Instagram</a></dd></div>
+      <div><dt>Follow us</dt><dd class="social social-icons">
+        <a class="social-icon" href="https://www.facebook.com/share/18sax9fRLp/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3v3.1h2.8v8z"/></svg></a>
+        <a class="social-icon" href="https://www.instagram.com/thecoastbyrad" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="icon-dot" cx="17.5" cy="6.8" r="1"/></svg></a>
+        <a class="social-icon" href="https://www.tiktok.com/@the.coast.by.rad" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3h3.1c.2 1.8 1.2 3.2 3.1 3.7v3.2c-1.2 0-2.5-.4-3.3-1v6.2a5.8 5.8 0 1 1-5.8-5.8c.4 0 .8 0 1.1.1v3.3a2.6 2.6 0 1 0 1.8 2.5z"/></svg></a>
+      </dd></div>
     </dl>
+      </section>
+      <section class="contact-message" aria-labelledby="contactMessageTitle">
+        <p class="contact-section-kicker">Send us a message</p>
+        <h3 id="contactMessageTitle">Let's plan your visit.</h3>
+        <p class="contact-message-lead">Tell us a little about what you have in mind and we'll be in touch.</p>
+        <form id="contactInquiryForm">
+          <label>Full name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
+          <label>Topic
+            <select name="topic" required>
+              <option value="" selected disabled>Choose a topic</option>
+              <option>Room reservation</option><option>Event or celebration</option>
+              <option>Café</option><option>General question</option>
+            </select>
+          </label>
+          <label>Preferred time
+            <select name="preferredTime">
+              <option value="Anytime" selected>Anytime</option><option>Morning</option>
+              <option>Afternoon</option><option>Evening</option>
+            </select>
+          </label>
+          <label>Number of guests<input name="guests" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label class="contact-notes">Notes<textarea name="notes" rows="4" maxlength="1500" placeholder="How can we help?"></textarea></label>
+          <label class="contact-consent"><input name="consent" type="checkbox" required><span>I agree to be contacted about this inquiry using the details provided.</span></label>
+          <button class="btn contact-submit" type="submit">Send an inquiry <span aria-hidden="true">&rarr;</span></button>
+          <p class="contact-form-status" id="contactInquiryStatus" aria-live="polite" hidden>Your email app should open with your inquiry ready to send. If it doesn't, email <a href="mailto:business@radventures.ph">business@radventures.ph</a>.</p>
+        </form>
+      </section>
+    </div>
+    <section class="contact-map" aria-labelledby="contactMapTitle">
+      <div class="contact-map-heading">
+        <div><p class="contact-section-kicker">Find us</p><h3 id="contactMapTitle">San Jose, Talisay, Camarines Norte</h3></div>
+        <a href="https://maps.google.com/?q=Purok+2%2C+Pres.+Cory+Aquino+Blvd%2C+San+Jose%2C+Talisay%2C+Camarines+Norte+4602" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <iframe title="Google Maps: The Coast by RAD, San Jose, Talisay, Camarines Norte" src="https://maps.google.com/maps?q=Purok%202%2C%20Pres.%20Cory%20Aquino%20Blvd%2C%20San%20Jose%2C%20Talisay%2C%20Camarines%20Norte%204602&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </section>
   </section>
 </main>
 
@@ -318,7 +547,20 @@
 <footer>
   <div class="foot">
     <div class="footer-brand"><img class="foot-logo" src="images/brand-logo.png" alt="The Coast by RAD"><p>The first and only boutique beachfront B&amp;B café in San Jose, Talisay.</p></div>
-    <div class="footer-details"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><a href="https://maps.google.com/?q=Purok+2%2C+Pres.+Cory+Aquino+Blvd%2C+San+Jose%2C+Talisay%2C+Camarines+Norte+4602" target="_blank" rel="noopener">Purok 2, Pres. Cory Aquino Blvd, San Jose, Talisay, Camarines Norte 4602</a></p><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2.8 10 7.6 8.1 9.5a15.5 15.5 0 0 0 6.4 6.4l1.9-1.9 4.8 2.8-.7 3.4c-.2.9-1 1.5-1.9 1.5C10.1 21.7 2.3 13.9 2.3 5.4c0-.9.6-1.7 1.5-1.9l3.4-.7Z"/></svg><a href="tel:+639661922068">+63 966 192 2068</a></p><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><a href="mailto:business@radventures.ph">business@radventures.ph</a></p><p><a href="#faq">Guest policies &amp; FAQs</a></p></div>
+    <div class="footer-visit">
+      <h3>Visit</h3>
+      <p><a href="https://maps.google.com/?q=Purok+2%2C+Pres.+Cory+Aquino+Blvd%2C+San+Jose%2C+Talisay%2C+Camarines+Norte+4602" target="_blank" rel="noopener">Purok 2, Pres. Cory Aquino Blvd, San Jose, Talisay, Camarines Norte 4602</a></p>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <a href="mailto:business@radventures.ph">business@radventures.ph</a>
+      <a href="tel:+639661922068">+63 966 192 2068</a>
+      <div class="social social-icons" aria-label="Social media">
+        <a class="social-icon" href="https://www.facebook.com/share/18sax9fRLp/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3v3.1h2.8v8z"/></svg></a>
+        <a class="social-icon" href="https://www.instagram.com/thecoastbyrad" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="icon-dot" cx="17.5" cy="6.8" r="1"/></svg></a>
+        <a class="social-icon" href="https://www.tiktok.com/@the.coast.by.rad" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3h3.1c.2 1.8 1.2 3.2 3.1 3.7v3.2c-1.2 0-2.5-.4-3.3-1v6.2a5.8 5.8 0 1 1-5.8-5.8c.4 0 .8 0 1.1.1v3.3a2.6 2.6 0 1 0 1.8 2.5z"/></svg></a>
+      </div>
+    </div>
     <nav class="footer-nav" aria-label="Footer navigation">
       <h3>Explore</h3>
       <a href="#menu">Caf&eacute;</a>
@@ -326,12 +568,9 @@
       <a href="#events">Events</a>
       <a href="#about">About us</a>
       <a href="#contact">Contact us</a>
-      <a href="#faq">FAQs &amp; policies</a>
+      <a href="#policies">Policies &amp; terms</a>
+      <a href="#faq">FAQs</a>
     </nav>
-    <div class="social">
-      <a href="https://www.facebook.com/share/18sax9fRLp/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/thecoastbyrad" target="_blank" rel="noopener">Instagram</a>
-    </div>
   </div>
   <p class="copy">&copy; 2026 The Coast by RAD</p>
 </footer>
@@ -342,8 +581,8 @@
 <script defer src="js/vendor/gsap.min.js"></script>
 <script defer src="js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="js/vendor/three.min.js"></script>
-<script defer src="js/script.js?v=19"></script>
+<script defer src="js/script.js?v=26"></script>
 <script defer src="js/journey-manifest.js"></script>
-<script defer src="js/journey.js?v=1"></script>
+<script defer src="js/journey.js?v=3"></script>
 </body>
 </html>
