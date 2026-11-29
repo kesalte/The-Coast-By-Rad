@@ -388,7 +388,6 @@ const oceanTransitionViews = new Set(['menu', 'beds', 'events']);
 
 function shouldAnimateOceanTransition(id) {
   return oceanTransitionViews.has(id)
-    && activeViewId() !== 'home'
     && !(id === 'menu' && activeViewId() === 'cafeMenu')
     && !(id === 'events' && activeViewId() === 'eventInquiry');
 }
