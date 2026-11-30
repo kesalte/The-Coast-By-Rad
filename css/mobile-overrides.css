@@ -1,0 +1,158 @@
+/* Mobile readability and navigation fixes for Guest Reviews and Policies. */
+@media (max-width: 760px) {
+  /* Keep the review section within the viewport even when nested in the home view. */
+  #home .guest-reviews {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding: clamp(2.5rem, 8vw, 3.5rem) clamp(1rem, 5vw, 1.5rem);
+  }
+
+  #home .guest-reviews-inner,
+  #home .reviews-layout,
+  #home .reviews-intro,
+  #home .reviews-carousel {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #home .reviews-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  #home .guest-reviews h2 {
+    max-width: 100%;
+    font-size: clamp(1.9rem, 8vw, 2.7rem);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  #home .reviews-description,
+  #home .review-highlights li {
+    font-size: clamp(.95rem, 4vw, 1.08rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  #home .reviews-proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+    width: 100%;
+  }
+
+  #home .reviews-proof-item {
+    min-width: 0;
+    min-height: 3.5rem;
+    gap: .45rem;
+    padding: .5rem;
+  }
+
+  #home .reviews-proof-copy {
+    min-width: 0;
+    font-size: .72rem;
+    overflow-wrap: anywhere;
+  }
+
+  #home .reviews-proof-copy strong {
+    font-size: .78rem;
+  }
+
+  #home .reviews-proof-copy > span {
+    font-size: .68rem;
+  }
+
+  #home .reviews-proof-stars {
+    flex: 0 0 auto;
+    font-size: .72rem;
+    letter-spacing: 0;
+  }
+
+  #home .reviews-viewport {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #home .review-card {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  #home .review-card img {
+    width: 100%;
+    height: auto;
+  }
+
+  #home .reviews-controls {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  #home .guest-reviews {
+    padding-inline: .85rem;
+  }
+
+  #home .reviews-proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #home .reviews-proof-item {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Display every policy category at once; no horizontal swiping needed. */
+  #policies .policy-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    width: 100%;
+    overflow: visible;
+    padding: .25rem 0 .7rem;
+    scroll-snap-type: none;
+  }
+
+  #policies .policy-tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 3.2rem;
+    padding: .65rem .55rem;
+    font-size: .72rem;
+    line-height: 1.35;
+    letter-spacing: .025em;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #policies .policy-tabs button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #policies .policy-panels {
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  #policies .policy-panel,
+  #policies .policy-panel article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #policies .policy-panel ul,
+  #policies .policy-panel > p,
+  #policies .policy-panel article > p {
+    font-size: .9rem;
+    line-height: 1.7;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+}
