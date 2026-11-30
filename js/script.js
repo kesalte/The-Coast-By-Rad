@@ -17,6 +17,7 @@ let oceanCompositor;
 let transitionToken = 0;
 let transitionFrame = 0;
 let pendingPageUpdate = null;
+let updateReviewsCarousel = null;
 const transitionDuration = 1600;
 const routeSwapAt = 800;
 
@@ -122,6 +123,7 @@ function route() {
     window.scrollTo({ top: 0, behavior: 'instant' });
     syncPageAnimations(current.id);
     refreshInitialLayout();
+    if (current.id === 'home' && updateReviewsCarousel) updateReviewsCarousel();
   });
 }
 
@@ -441,16 +443,28 @@ document.addEventListener('click', event => {
   const id = link.hash.slice(1);
   if (!views.some(view => view.id === id)) return;
   event.preventDefault();
+  const afterRoute = link.hasAttribute('data-event-inquiry') ? () => {
+    const contactForm = document.getElementById('contactInquiryForm');
+    const topic = contactForm.querySelector('select[name="topic"]');
+    topic.value = 'Event or celebration';
+    requestAnimationFrame(() => {
+      document.querySelector('.contact-message').scrollIntoView({
+        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
+  } : undefined;
 
   if (activeViewId() === id) {
     if (location.hash !== `#${id}`) {
       history.pushState(null, '', `#${id}`);
       lastObservedHash = location.hash;
     }
+    if (afterRoute) afterRoute();
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     return;
   }
-  navigateToView(id);
+  navigateToView(id, afterRoute);
 });
 try {
   oceanCompositor = createOceanCompositor();
@@ -639,6 +653,25 @@ Object.keys(MENU).forEach(name => {
   tabs.appendChild(b);
 });
 showTab('Breakfast');
+const menuFoodSlides = [...document.querySelectorAll('.menu-food-slide')];
+const menuFoodDots = [...document.querySelectorAll('.menu-food-dot')];
+const menuFoodStatus = document.getElementById('menuFoodStatus');
+let activeMenuFoodSlide = 0;
+function showMenuFoodSlide(index) {
+  activeMenuFoodSlide = (index + menuFoodSlides.length) % menuFoodSlides.length;
+  menuFoodSlides.forEach((slide, slideIndex) => {
+    slide.hidden = slideIndex !== activeMenuFoodSlide;
+    slide.setAttribute('aria-label', `${slideIndex + 1} of ${menuFoodSlides.length}`);
+  });
+  menuFoodDots.forEach((dot, dotIndex) => {
+    if (dotIndex === activeMenuFoodSlide) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  });
+  menuFoodStatus.textContent = `${String(activeMenuFoodSlide + 1).padStart(2, '0')} / ${String(menuFoodSlides.length).padStart(2, '0')}`;
+}
+document.getElementById('menuFoodPrevious').addEventListener('click', () => showMenuFoodSlide(activeMenuFoodSlide - 1));
+document.getElementById('menuFoodNext').addEventListener('click', () => showMenuFoodSlide(activeMenuFoodSlide + 1));
+menuFoodDots.forEach((dot, index) => dot.addEventListener('click', () => showMenuFoodSlide(index)));
 document.getElementById('viewFullMenu').addEventListener('click', () => navigateToView('cafeMenu'));
 
 /* ---------- Rooms ---------- */
@@ -945,15 +978,6 @@ function refreshInitialLayout() {
   });
 }
 
-/* ---------- Event reservation: opens the visitor's email app with the details filled in ---------- */
-document.getElementById('reserve').addEventListener('submit', e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  const text = `Event reservation inquiry\n\nName: ${d.name}\nContact: ${d.contact}\nEvent: ${d.type}\nDate: ${d.date}\nGuests: ${d.guests}\nNotes: ${d.notes || '-'}`;
-  location.href = `mailto:business@radventures.ph?subject=${encodeURIComponent('Event reservation inquiry: ' + d.type)}&body=${encodeURIComponent(text)}`;
-  document.getElementById('sent').hidden = false;
-});
-
 const contactInquiryForm = document.getElementById('contactInquiryForm');
 contactInquiryForm.addEventListener('submit', e => {
   e.preventDefault();
@@ -972,13 +996,13 @@ document.querySelectorAll('.mosaic').forEach(m => {
 });
 
 /* ---------- Photo banner at the top of inner pages ---------- */
-const BANNER = { menu: 'cafe/cafe-03', cafeMenu: 'cafe/cafe-01', beds: 'feature-tiles/stay-property', eventInquiry: 'events/event-02', faq: 'gallery-02' };
+const BANNER = { menu: 'cafe/cafe-03', cafeMenu: 'cafe/cafe-01', beds: 'feature-tiles/stay-property', events: 'events/event-02', faq: 'gallery-02' };
 document.querySelectorAll('.page').forEach(p => {
   const w = document.createElement('div');
   w.className = 'wrap';
-  if (p.id === 'beds' || p.id === 'events' || p.id === 'about' || p.id === 'contact' || p.id === 'policies') {
-    if (p.id === 'beds') p.classList.add('stay-page');
-    if (p.id === 'policies') p.classList.add('policy-page');
+  if (p.id === 'beds') p.classList.add('stay-page');
+  if (p.id === 'policies') p.classList.add('policy-page');
+  if (p.id === 'about' || p.id === 'contact' || p.id === 'policies') {
     w.append(...p.childNodes);
     p.append(w);
     return;
@@ -1198,3 +1222,65 @@ document.addEventListener('click', event => {
     if (!target.querySelector('.water-ripple')) target.classList.remove('ripple-surface');
   }, { once: true });
 });
+
+const reviewsCarousel = document.querySelector('.reviews-carousel');
+if (reviewsCarousel) {
+  const reviewsTrack = reviewsCarousel.querySelector('.reviews-track');
+  const reviewsViewport = reviewsCarousel.querySelector('.reviews-viewport');
+  const reviewCards = [...reviewsTrack.children];
+  const previousReviewsButton = reviewsCarousel.querySelector('.reviews-previous');
+  const nextReviewsButton = reviewsCarousel.querySelector('.reviews-next');
+  const reviewsPagination = reviewsCarousel.querySelector('.reviews-pagination');
+  let reviewPage = 0;
+
+  function renderReviewPage() {
+    const cardsPerPage = window.matchMedia('(max-width: 640px)').matches ? 1 : 2;
+    const pageCount = Math.ceil(reviewCards.length / cardsPerPage);
+    reviewPage = Math.min(reviewPage, pageCount - 1);
+    const cardGap = parseFloat(getComputedStyle(reviewsTrack).gap) || 0;
+    const cardWidth = reviewCards[0].getBoundingClientRect().width;
+    reviewsTrack.style.transform = `translateX(-${reviewPage * cardsPerPage * (cardWidth + cardGap)}px)`;
+    const firstVisibleCard = reviewPage * cardsPerPage;
+    const visibleCardHeights = reviewCards
+      .slice(firstVisibleCard, firstVisibleCard + cardsPerPage)
+      .map(card => card.getBoundingClientRect().height);
+    const pageHeight = Math.max(...visibleCardHeights);
+    if (pageHeight > 0) reviewsViewport.style.height = `${pageHeight}px`;
+
+    if (reviewsPagination.children.length !== pageCount) {
+      reviewsPagination.textContent = '';
+      for (let page = 0; page < pageCount; page += 1) {
+        const pageButton = document.createElement('button');
+        pageButton.className = 'reviews-dot';
+        pageButton.type = 'button';
+        pageButton.setAttribute('aria-label', `Show guest review page ${page + 1}`);
+        pageButton.addEventListener('click', () => {
+          reviewPage = page;
+          renderReviewPage();
+        });
+        reviewsPagination.append(pageButton);
+      }
+    }
+    [...reviewsPagination.children].forEach((button, page) => {
+      button.setAttribute('aria-current', String(page === reviewPage));
+    });
+
+    previousReviewsButton.disabled = reviewPage === 0;
+    nextReviewsButton.disabled = reviewPage === pageCount - 1;
+  }
+
+  updateReviewsCarousel = renderReviewPage;
+  reviewCards.forEach(card => {
+    card.querySelector('img').addEventListener('load', renderReviewPage);
+  });
+  previousReviewsButton.addEventListener('click', () => {
+    reviewPage -= 1;
+    renderReviewPage();
+  });
+  nextReviewsButton.addEventListener('click', () => {
+    reviewPage += 1;
+    renderReviewPage();
+  });
+  window.addEventListener('resize', renderReviewPage, { passive: true });
+  renderReviewPage();
+}

@@ -2,9 +2,9 @@
    THE COAST BY RAD — 3D journey (starts after the original homepage hero)
    Default styles = accessible static layout (no JS / no WebGL / reduced motion).
    [data-mode="immersive"] upgrades it to the sticky, scroll-driven Three.js stage.
-   Palette: deep navy #123744 · sea teal #39777A · sand #F1EADB · coral #BD7657
-            ink #24373B · gray-teal #627477 · soft gold #E6C997
-   Type:    Cormorant Garamond (editorial) · Jost (labels/body)
+   Immersive palette: deep navy #123744 · sea teal #39777A · sand #F1EADB
+   Immersive type: Cormorant Garamond (editorial) · Jost (labels/body)
+   Static chapters: cream/white · teal accents · Bodoni Moda / DM Sans
    ========================================================================== */
 
 /* position:sticky is broken by overflow-x:hidden on html/body; clip is visually identical */
@@ -276,4 +276,247 @@ html, body { overflow-x: clip; }
   .journey[data-mode="immersive"] .chapter--finale .chapter-copy { width: min(36vw, 34rem); }
   .journey[data-mode="immersive"] .chapter--finale .finale-title { font-size: clamp(1.9rem, 3.05vw, 3.3rem); }
   .journey[data-mode="immersive"] .chapter--finale .finale-title span { white-space: nowrap; }
+}
+
+/* Static journey: white and cream backgrounds alternate as the user scrolls. */
+.journey[data-mode="static"] .journey-stage {
+  --j-navy: #26302e;
+  --j-teal: #568b80;
+  --j-ink: #69716e;
+  --j-sand: #f6f5ec;
+  --j-serif: "Bodoni Moda", Georgia, serif;
+  --j-sans: "DM Sans", Arial, sans-serif;
+  padding: 0;
+  background: #fff;
+}
+
+.journey[data-mode="static"] .chapter {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: var(--j-sand);
+  color: var(--j-ink);
+}
+
+.journey[data-mode="static"] .chapter:nth-of-type(even) {
+  background: #fff;
+}
+
+.journey[data-mode="static"] .chapter h2,
+.journey[data-mode="static"] .chapter--finale .finale-title {
+  font-family: var(--j-serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  color: var(--j-navy);
+}
+
+.journey[data-mode="static"] .chapter h2 em {
+  color: var(--j-teal);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.journey[data-mode="static"] .chapter-copy {
+  max-width: 34rem;
+}
+
+.journey[data-mode="static"] .chapter-lead {
+  font-family: var(--j-sans);
+  font-size: clamp(.94rem, 1.08vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--j-ink);
+}
+
+.journey[data-mode="static"] .chapter-no,
+.journey[data-mode="static"] .chapter-no span {
+  font-family: var(--j-sans);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter-no {
+  gap: .55rem;
+  margin-bottom: .85rem;
+  text-transform: uppercase;
+}
+
+.journey[data-mode="static"] .chapter-no::before {
+  width: 1.35rem;
+  height: 1px;
+  background: var(--j-teal);
+  content: "";
+}
+
+.journey[data-mode="static"] .chapter-no span {
+  font-family: var(--j-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.journey[data-mode="static"] .chapter .text-link {
+  font-family: var(--j-sans);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter .text-link::after {
+  display: none;
+}
+
+.journey[data-mode="static"] .chapter a:focus-visible {
+  outline-color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .card-echo {
+  display: none;
+}
+
+.journey[data-mode="static"] .chapter .btn:not(.ghost) {
+  border-color: var(--j-teal);
+  background: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter--finale .btn.ghost {
+  border-color: var(--j-teal);
+  background: transparent;
+  color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter--finale {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  text-align: left;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 21/20) {
+  .journey[data-mode="static"] .chapter {
+    gap: 2rem;
+  }
+
+  .journey[data-mode="static"] .chapter--finale {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Static journey picture collages */
+.journey[data-mode="static"] .chapter-figs {
+  display: grid;
+  width: 100%;
+  min-height: clamp(20rem, 36vw, 32rem);
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(12, 1fr);
+  gap: 0;
+  align-self: center;
+}
+
+.journey[data-mode="static"] .chapter-figs::before {
+  display: none;
+}
+
+.journey[data-mode="static"] .chapter-figs figure {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(35, 57, 48, .13);
+}
+
+.journey[data-mode="static"] .chapter-figs figure:first-child {
+  grid-column: 1 / 10;
+  grid-row: 1 / 9;
+  z-index: 1;
+}
+
+.journey[data-mode="static"] .chapter-figs figure:nth-child(2) {
+  grid-column: 7 / 13;
+  grid-row: 6 / 12;
+  z-index: 2;
+}
+
+.journey[data-mode="static"] .chapter-figs figure:nth-child(3) {
+  grid-column: 2 / 7;
+  grid-row: 8 / 13;
+  z-index: 3;
+}
+
+.journey[data-mode="static"] .chapter-figs figure:nth-child(4) {
+  grid-column: 8 / 13;
+  grid-row: 9 / 13;
+  z-index: 4;
+}
+
+.journey[data-mode="static"] .chapter-figs figure img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-copy,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-copy,
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-copy {
+  order: 2;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs,
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs {
+  order: 1;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs figure:first-child,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:first-child,
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs figure:first-child {
+  grid-column: 4 / 13;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs figure:nth-child(2),
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(2),
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs figure:nth-child(2) {
+  grid-column: 1 / 7;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs figure:nth-child(3),
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(3),
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs figure:nth-child(3) {
+  grid-column: 7 / 12;
+}
+
+.journey[data-mode="static"] .chapter--finale .chapter-figs {
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 21/20) {
+  .journey[data-mode="static"] .chapter-figs {
+    min-height: clamp(18rem, 72vw, 28rem);
+  }
+
+  .journey[data-mode="static"] .chapter:nth-of-type(even):not(.chapter--finale) .chapter-copy {
+    order: 1;
+  }
+
+  .journey[data-mode="static"] .chapter:nth-of-type(even):not(.chapter--finale) .chapter-figs {
+    order: 2;
+  }
+
+  .journey[data-mode="static"] .chapter--finale[data-chapter="5"] .chapter-copy {
+    order: 1;
+  }
+
+  .journey[data-mode="static"] .chapter--finale[data-chapter="5"] .chapter-figs {
+    order: 2;
+  }
 }
