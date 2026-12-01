@@ -676,9 +676,9 @@ document.getElementById('viewFullMenu').addEventListener('click', () => navigate
 
 /* ---------- Rooms ---------- */
 const ROOMS = [
-  { n: "Deluxe Room", p: 2500, maxGuests: 2, g: "2 guests", img: "room-standard", gal: ["room-standard", "tile-beds", "gallery-10", "gallery-09"], f: ["1 double bed", "Ensuite bathroom", "Wi-Fi and air conditioning", "Breakfast for 2"] },
-  { n: "Family Room", p: 5000, maxGuests: 4, g: "4 guests", img: "room-family", gal: ["room-family", "gallery-13", "gallery-14", "gallery-11", "gallery-15", "gallery-16"], f: ["1 queen bed and 2 single beds", "Ensuite bathroom", "Wi-Fi and air conditioning", "Breakfast for 4"] },
-  { n: "Master Suite", p: 7500, maxGuests: 6, g: "6 guests", img: "room-suite", gal: ["room-suite", "gallery-19", "gallery-18", "gallery-12", "gallery-17"], f: ["2 bedrooms, shared bathroom", "Living area, gym and private bar", "Wi-Fi and air conditioning", "Breakfast for 6"] }
+  { n: "Standard Room", p: 2500, maxGuests: 3, searchMaxGuests: 4, inquiryMaxGuests: 4, extraBed: 500, breakfastFor: 2, g: "3 guests with one extra bed", img: "room-standard", gal: ["room-standard", "tile-beds", "gallery-10", "gallery-09"], f: ["1 double bed", "One extra bed available for ₱500", "4-person inquiries welcome; arrangements need confirmation", "Ensuite bathroom", "Wi-Fi and air conditioning", "Breakfast for 2"] },
+  { n: "Family Room", p: 5000, maxGuests: 4, breakfastFor: 4, g: "4 guests", img: "room-family", gal: ["room-family", "gallery-13", "gallery-14", "gallery-11", "gallery-15", "gallery-16"], f: ["1 queen bed and 2 single beds", "Ensuite bathroom", "Wi-Fi and air conditioning", "Breakfast for 4"] },
+  { n: "Master Suite", p: 7500, maxGuests: 6, breakfastFor: 6, g: "6 guests", img: "room-suite", gal: ["room-suite", "gallery-19", "gallery-18", "gallery-12", "gallery-17"], f: ["2 bedrooms, shared bathroom", "Living area, gym and private bar", "Wi-Fi and air conditioning", "Breakfast for 6"] }
 ];
 document.getElementById('rooms').innerHTML = ROOMS.map((r, i) => `
   <article class="room" data-i="${i}">
@@ -734,7 +734,8 @@ function displayDate(date) {
 }
 function updateRoomEstimate(room, checkIn, checkOut, target) {
   const nights = countNights(checkIn, checkOut);
-  target.textContent = `${peso(room.p)} × ${nights} night${nights === 1 ? '' : 's'} = ${peso(room.p * nights)} estimated room total`;
+  const extraBedNote = room.extraBed ? ` One extra bed, if requested: ${peso(room.extraBed)} (quoted separately).` : '';
+  target.textContent = `${peso(room.p)} × ${nights} night${nights === 1 ? '' : 's'} = ${peso(room.p * nights)} estimated room total.${extraBedNote}`;
   target.hidden = false;
 }
 
@@ -771,7 +772,7 @@ roomSearch.addEventListener('submit', e => {
   let matches = 0;
   roomList.querySelectorAll('.room').forEach(card => {
     const room = ROOMS[Number(card.dataset.i)];
-    card.hidden = room.maxGuests < guests;
+    card.hidden = (room.searchMaxGuests || room.maxGuests) < guests;
     if (!card.hidden) {
       matches++;
       updateRoomEstimate(room, stayCheckIn.value, stayCheckOut.value, card.querySelector('.room-estimate'));
@@ -783,8 +784,9 @@ roomSearch.addEventListener('submit', e => {
 function updateInquiryEstimate() {
   if (!inquiryRoom || !reservationCheckIn.value || !reservationCheckOut.value) return;
   const nights = countNights(reservationCheckIn.value, reservationCheckOut.value);
+  const extraBedNote = inquiryRoom.extraBed ? ` One extra bed, if requested: ${peso(inquiryRoom.extraBed)} (quoted separately).` : '';
   reservationEstimate.textContent = nights > 0
-    ? `${peso(inquiryRoom.p)} × ${nights} night${nights === 1 ? '' : 's'} = ${peso(inquiryRoom.p * nights)} estimated room total`
+    ? `${peso(inquiryRoom.p)} × ${nights} night${nights === 1 ? '' : 's'} = ${peso(inquiryRoom.p * nights)} estimated room total.${extraBedNote}`
     : 'Choose a check-out date after check-in to see an estimate.';
 }
 function openReservationInquiry(room, trigger) {
@@ -793,18 +795,23 @@ function openReservationInquiry(room, trigger) {
   reservationForm.reset();
   reservationCheckOut.setCustomValidity('');
   document.getElementById('reservationTitle').textContent = room.n;
-  document.getElementById('reservationRate').textContent = `${peso(room.p)} per night · up to ${room.g} · breakfast included`;
+  document.getElementById('reservationRate').textContent = `${peso(room.p)} per night · up to ${room.g} · breakfast for ${room.breakfastFor}`;
   reservationCheckIn.value = stayCheckIn.value;
   reservationCheckIn.min = stayCheckIn.min;
   reservationCheckOut.value = stayCheckOut.value;
   reservationCheckOut.min = addDays(reservationCheckIn.value, 1);
-  reservationGuests.replaceChildren(...Array.from({ length: room.maxGuests }, (_, i) => {
+  const inquiryMaxGuests = room.inquiryMaxGuests || room.maxGuests;
+  reservationGuests.replaceChildren(...Array.from({ length: inquiryMaxGuests }, (_, i) => {
     const option = document.createElement('option');
     option.value = String(i + 1);
-    option.textContent = `${i + 1} guest${i === 0 ? '' : 's'}`;
+    option.textContent = i + 1 > room.maxGuests
+      ? `${i + 1} guests (arrangement to confirm)`
+      : `${i + 1} guest${i === 0 ? '' : 's'}`;
     return option;
   }));
-  reservationGuests.value = String(Math.min(Number(stayGuests.value), room.maxGuests));
+  reservationGuests.value = String(Math.min(Number(stayGuests.value), inquiryMaxGuests));
+  document.getElementById('reservationCapacityNote').hidden =
+    !(room.inquiryMaxGuests && Number(reservationGuests.value) > room.maxGuests);
   document.getElementById('roomInquirySent').hidden = true;
   reservationModal.hidden = false;
   updateInquiryEstimate();
@@ -824,6 +831,10 @@ reservationCheckIn.addEventListener('change', () => {
 reservationCheckOut.addEventListener('change', () => {
   reservationCheckOut.setCustomValidity('');
   updateInquiryEstimate();
+});
+reservationGuests.addEventListener('change', () => {
+  document.getElementById('reservationCapacityNote').hidden =
+    !(inquiryRoom && inquiryRoom.inquiryMaxGuests && Number(reservationGuests.value) > inquiryRoom.maxGuests);
 });
 document.getElementById('closeReservation').addEventListener('click', () => {
   reservationModal.hidden = true;
@@ -847,7 +858,11 @@ reservationForm.addEventListener('submit', e => {
   }
   reservationCheckOut.setCustomValidity('');
   const total = inquiryRoom.p * nights;
-  const text = `Reservation Inquiry\n\nRoom: ${inquiryRoom.n}\nCheck-in: ${displayDate(d.checkIn)}\nCheck-out: ${displayDate(d.checkOut)}\nNights: ${nights}\nGuests: ${d.guests}\nEstimated arrival: ${d.arrival}\nEstimated room total: ${peso(total)}\n\nName: ${d.firstName} ${d.lastName}\nEmail: ${d.email}\nMobile: ${d.mobile}\nSpecial requests: ${d.requests || '-'}`;
+  const extraBed = inquiryRoom.extraBed ? `\nExtra bed: ${peso(inquiryRoom.extraBed)} if needed (quoted separately)` : '';
+  const capacityNotice = inquiryRoom.inquiryMaxGuests && Number(d.guests) > inquiryRoom.maxGuests
+    ? '\nCapacity note: 4-person arrangement requires confirmation by the team'
+    : '';
+  const text = `Reservation Inquiry\n\nRoom: ${inquiryRoom.n}\nCheck-in: ${displayDate(d.checkIn)} at ${d.checkInTime}\nCheck-out: ${displayDate(d.checkOut)} at ${d.checkOutTime}\nNights: ${nights}\nGuests: ${d.guests}\nEstimated room total: ${peso(total)}${extraBed}${capacityNotice}\n\nName: ${d.firstName} ${d.lastName}\nEmail: ${d.email}\nMobile: ${d.mobile}\nSpecial requests: ${d.requests || '-'}`;
   location.href = `mailto:business@radventures.ph?subject=${encodeURIComponent('Reservation Inquiry - ' + inquiryRoom.n)}&body=${encodeURIComponent(text)}`;
   document.getElementById('roomInquirySent').hidden = false;
 });
@@ -979,11 +994,24 @@ function refreshInitialLayout() {
 }
 
 const contactInquiryForm = document.getElementById('contactInquiryForm');
+const contactTopic = contactInquiryForm.elements.namedItem('topic');
+const contactDate = contactInquiryForm.elements.namedItem('preferredDate');
+const contactStartTime = contactInquiryForm.elements.namedItem('startTime');
+const contactEndTime = contactInquiryForm.elements.namedItem('endTime');
+function updateContactTimeRequirements() {
+  const needsDateAndTime = ['Room reservation', 'Event or celebration'].includes(contactTopic.value);
+  contactDate.required = needsDateAndTime;
+  contactStartTime.required = needsDateAndTime;
+  contactEndTime.required = needsDateAndTime;
+}
+contactTopic.addEventListener('change', updateContactTimeRequirements);
+updateContactTimeRequirements();
 contactInquiryForm.addEventListener('submit', e => {
   e.preventDefault();
   if (!contactInquiryForm.reportValidity()) return;
   const d = Object.fromEntries(new FormData(contactInquiryForm));
-  const text = `Contact Inquiry\n\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\nTopic: ${d.topic}\nPreferred time: ${d.preferredTime}\nNumber of guests: ${d.guests || 'Not specified'}\nNotes: ${d.notes || '-'}`;
+  const timeWindow = d.startTime && d.endTime ? `${d.startTime} to ${d.endTime}` : 'Not specified';
+  const text = `Contact Inquiry\n\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\nTopic: ${d.topic}\nPreferred date: ${d.preferredDate || 'Not specified'}\nDuration: ${timeWindow}\nNumber of guests: ${d.guests || 'Not specified'}\nNotes: ${d.notes || '-'}`;
   document.getElementById('contactInquiryStatus').hidden = false;
   location.href = `mailto:business@radventures.ph?subject=${encodeURIComponent('Contact Inquiry: ' + d.topic)}&body=${encodeURIComponent(text)}`;
 });
@@ -1017,7 +1045,7 @@ document.querySelectorAll('.page').forEach(p => {
     copy.className = 'faq-banner-copy';
     const kicker = document.createElement('p');
     kicker.className = 'faq-banner-kicker';
-    kicker.textContent = 'YOUR STAY, MADE SIMPLE';
+    kicker.textContent = 'YOUR BED AND BREAKFAST, MADE SIMPLE';
     const title = p.querySelector('h2');
     const description = document.createElement('p');
     description.className = 'faq-banner-description';
@@ -1099,7 +1127,7 @@ const FAQS = [...document.querySelectorAll('#faq details')];
 const INDEX = [
   ...Object.entries(MENU).flatMap(([tab, gs]) => gs.flatMap(g => g.i.map(([n, p, note]) =>
     ({ t: n, s: 'Menu: ' + tab, k: `${note || ''} ${g.t}`, go: () => goDish(tab, n) })))),
-  ...ROOMS.map((r, i) => ({ t: r.n, s: 'Stay', k: r.f.join(' '), go: () => navigateToView('beds', () => openRoom(i)) })),
+  ...ROOMS.map((r, i) => ({ t: r.n, s: 'Breakfast and Bed', k: r.f.join(' '), go: () => navigateToView('beds', () => openRoom(i)) })),
   ...FAQS.map(d => ({ t: d.querySelector('summary').textContent, s: 'FAQs & Policies', k: d.textContent,
     go: () => navigateToView('faq', () => { FAQS.forEach(x => x.open = x === d); d.scrollIntoView({ block: 'center' }); }) })),
   { t: 'Events and reservations', s: 'Page', k: 'event party birthday wedding book reserve', go: () => navigateToView('events') },
