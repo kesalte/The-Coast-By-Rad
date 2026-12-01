@@ -164,6 +164,8 @@ h2{font:500 clamp(2.25rem,4.5vw,3.6rem)/1.08 var(--serif);color:var(--navy);lett
 .reservation-estimate .note{margin-top:.6rem}
 #roomReservation>button{grid-column:1/-1;justify-self:stretch}
 #roomInquirySent{grid-column:1/-1}
+#roomReservation .contact-consent{grid-column:1/-1;display:grid;grid-template-columns:1rem 1fr;align-items:start;gap:.65rem;color:#596b69;font-size:.8rem;line-height:1.5}
+#roomReservation .contact-consent input{width:1rem;height:1rem;min-height:1rem;margin:.18rem 0 0;padding:0;border:0;border-radius:0;background:transparent;accent-color:var(--coral)}
 
 /* Events form */
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:46rem}
@@ -812,6 +814,9 @@ body.inner .site-nav .nav-book{border-color:var(--navy);color:var(--navy)}
 .contact-message .contact-submit{justify-self:start;gap:.5rem}
 .contact-form-status{padding:.8rem 1rem;border-left:3px solid var(--sea);background:#edf3ef;color:#435658;font-size:.86rem}
 .contact-form-status a{color:var(--navy);font-weight:600;text-underline-offset:.15em}
+.contact-form-status.is-error{border-left-color:var(--coral);background:#fbf0ec}
+#roomInquirySent.is-error{color:#9a402e}
+.contact-submit:disabled,#roomReservation button:disabled{opacity:.7;cursor:wait}
 .contact-map{width:calc(100% - 2.5rem);max-width:80rem;margin:clamp(3rem,6vw,5rem) auto 0}
 .contact-map-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.15rem}
 .contact-map .contact-section-kicker{margin-bottom:.35rem}

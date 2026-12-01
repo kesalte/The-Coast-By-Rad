@@ -379,12 +379,14 @@
             <label>Mobile number<input name="mobile" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></label>
             <label class="wide">Special requests <span>(optional)</span><textarea name="requests" rows="3" placeholder="Celebrations, dietary needs, extra bed..."></textarea></label>
           </div>
+          <input name="website" type="hidden" value="">
+          <label class="contact-consent wide"><input name="consent" type="checkbox" required><span>I agree to be contacted about this inquiry using the details provided.</span></label>
           <div class="reservation-estimate">
             <p id="reservationEstimate"></p>
             <p class="note">This is an inquiry only, not a confirmed reservation. Availability and final details will be confirmed by The Coast by RAD. No payment is collected through this form.</p>
           </div>
           <button class="btn wide" type="submit">Send Reservation Inquiry</button>
-          <p class="note wide" id="roomInquirySent" hidden>Your email app should open with a draft. The inquiry is sent only after you send that email; your booking is not confirmed until The Coast by RAD replies.</p>
+          <p class="note wide" id="roomInquirySent" aria-live="polite" hidden>Your inquiry will be sent directly to The Coast by RAD. This is not a confirmed reservation; the team will reply to confirm availability.</p>
         </form>
       </section>
     </div>
@@ -491,17 +493,17 @@
         <p>The Coast by RAD (“we,” “our,” or “us”) respects your right to privacy and is committed to protecting your personal data in accordance with the Data Privacy Act of 2012 (Republic Act No. 10173), its Implementing Rules and Regulations, and issuances of the National Privacy Commission (NPC).</p>
         <article>
           <h4>1. Personal Data We Collect</h4>
-          <p>When you use an inquiry form, the details you enter are used to prepare a message in your email app. The message is sent to us only if you choose to send it from that app.</p>
+          <p>When you submit an inquiry form, the details you enter are sent to The Coast by RAD by email through Google Apps Script. The script runs under the Google account that deploys it, and Google may process the information to provide this service. Your information is used only to respond to your inquiry and coordinate requested services.</p>
           <ul>
             <li><strong>Personal &amp; Contact Details:</strong> Your full name (or first and last name), email address, and mobile or phone number.</li>
             <li><strong>Booking, Inquiry &amp; Service Details:</strong> Your preferred dates, time window, guest count, and any details related to the product, reservation, or service you are inquiring about.</li>
             <li><strong>Special Requests &amp; Notes:</strong> Any additional preferences, instructions, allergies, or dietary requirements you voluntarily provide (which may include health or religious preferences).</li>
-            <li><strong>Technical Logs:</strong> Our website host may keep basic access and security logs, which can include browser, device, and IP information.</li>
+            <li><strong>Technical Logs:</strong> Our website host and Google Apps Script may keep basic access and security logs, which can include browser, device, and IP information.</li>
           </ul>
         </article>
         <article>
           <h4>2. Why We Collect Your Information &amp; How It Is Transmitted</h4>
-          <p>Our inquiry forms open a draft email addressed to our official business email. The information is transmitted to us only if you send that draft. We use the information to:</p>
+          <p>Our inquiry forms send your information to the email inbox configured by the site owner when you submit them. We use the information to:</p>
           <ul>
             <li>Review availability, respond to your questions, and coordinate your requested booking or service.</li>
             <li>Contact you via email, SMS, or phone call regarding your inquiry.</li>
@@ -675,7 +677,8 @@
           <label class="contact-notes">Notes<textarea name="notes" rows="4" maxlength="1500" placeholder="How can we help?"></textarea></label>
           <label class="contact-consent"><input name="consent" type="checkbox" required><span>I agree to be contacted about this inquiry using the details provided.</span></label>
           <button class="btn contact-submit" type="submit">Send an inquiry <span aria-hidden="true">&rarr;</span></button>
-          <p class="contact-form-status" id="contactInquiryStatus" aria-live="polite" hidden>Your email app should open with a draft. The inquiry is sent only after you send that email. If it doesn't open, email <a href="mailto:business@radventures.ph">business@radventures.ph</a>.</p>
+          <input name="website" type="hidden" value="">
+          <p class="contact-form-status" id="contactInquiryStatus" aria-live="polite" hidden></p>
         </form>
       </section>
     </div>
@@ -688,6 +691,8 @@
     </section>
   </section>
 </main>
+
+<iframe id="inquiryResponseFrame" name="inquiryResponseFrame" title="Inquiry submission response" hidden></iframe>
 
 <div class="search" id="search" hidden>
   <div class="sbox">

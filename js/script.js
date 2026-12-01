@@ -1,4 +1,79 @@
 const src = n => `images/${n}.jpg`;
+const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwrUeEYilqO9j00sy9Fil9dz6cAEjaWgeLGqvwVTQqLqi_w42tHyWL19_XXYY66npBa2A/exec';
+const pendingInquiryRequests = new Map();
+
+function showInquiryStatus(element, message, isError) {
+  element.textContent = message;
+  element.hidden = false;
+  element.classList.toggle('is-error', isError);
+}
+
+function submitInquiry(form, values, status, button) {
+  if (button.disabled) return;
+  if (!INQUIRY_ENDPOINT) {
+    showInquiryStatus(status, 'Online email is not configured yet. Please email business@radventures.ph.', true);
+    return;
+  }
+
+  const requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+    .map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const postForm = document.createElement('form');
+  postForm.method = 'post';
+  postForm.action = INQUIRY_ENDPOINT;
+  postForm.target = 'inquiryResponseFrame';
+  postForm.hidden = true;
+
+  Object.entries({ ...values, requestId }).forEach(([name, value]) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = name;
+    input.value = String(value);
+    postForm.append(input);
+  });
+
+  const originalButtonMarkup = button.innerHTML;
+  button.disabled = true;
+  button.textContent = 'Sending...';
+  showInquiryStatus(status, 'Sending your inquiry...', false);
+
+  const timeout = window.setTimeout(() => {
+    const pending = pendingInquiryRequests.get(requestId);
+    if (!pending) return;
+    pendingInquiryRequests.delete(requestId);
+    pending.form.remove();
+    pending.button.disabled = false;
+    pending.button.innerHTML = pending.buttonMarkup;
+    showInquiryStatus(pending.status, 'We could not confirm delivery. Please try again or email business@radventures.ph.', true);
+  }, 30000);
+
+  pendingInquiryRequests.set(requestId, {
+    form: postForm,
+    button,
+    buttonMarkup: originalButtonMarkup,
+    status,
+    timeout
+  });
+  document.body.append(postForm);
+  postForm.submit();
+}
+
+window.addEventListener('message', event => {
+  const result = event.data;
+  if (!result || result.type !== 'coastInquiryResult' || typeof result.requestId !== 'string') return;
+  const pending = pendingInquiryRequests.get(result.requestId);
+  if (!pending) return;
+
+  pendingInquiryRequests.delete(result.requestId);
+  window.clearTimeout(pending.timeout);
+  pending.form.remove();
+  pending.button.disabled = false;
+  pending.button.innerHTML = pending.buttonMarkup;
+  showInquiryStatus(
+    pending.status,
+    result.success ? 'Your inquiry was sent. The Coast by RAD will be in touch.' : 'We could not send your inquiry. Please email business@radventures.ph.',
+    !result.success
+  );
+});
 
 /* ---------- Simple page switching (uses the #hash in the address) ---------- */
 const views = [...document.querySelectorAll('.view')];
@@ -862,9 +937,24 @@ reservationForm.addEventListener('submit', e => {
   const capacityNotice = inquiryRoom.inquiryMaxGuests && Number(d.guests) > inquiryRoom.maxGuests
     ? '\nCapacity note: 4-person arrangement requires confirmation by the team'
     : '';
-  const text = `Reservation Inquiry\n\nRoom: ${inquiryRoom.n}\nCheck-in: ${displayDate(d.checkIn)} at ${d.checkInTime}\nCheck-out: ${displayDate(d.checkOut)} at ${d.checkOutTime}\nNights: ${nights}\nGuests: ${d.guests}\nEstimated room total: ${peso(total)}${extraBed}${capacityNotice}\n\nName: ${d.firstName} ${d.lastName}\nEmail: ${d.email}\nMobile: ${d.mobile}\nSpecial requests: ${d.requests || '-'}`;
-  location.href = `mailto:business@radventures.ph?subject=${encodeURIComponent('Reservation Inquiry - ' + inquiryRoom.n)}&body=${encodeURIComponent(text)}`;
-  document.getElementById('roomInquirySent').hidden = false;
+  submitInquiry(reservationForm, {
+    formType: 'reservation',
+    room: inquiryRoom.n,
+    checkIn: d.checkIn,
+    checkInTime: d.checkInTime,
+    checkOut: d.checkOut,
+    checkOutTime: d.checkOutTime,
+    nights,
+    guests: d.guests,
+    estimatedTotal: `${peso(total)}${extraBed}${capacityNotice}`,
+    firstName: d.firstName,
+    lastName: d.lastName,
+    email: d.email,
+    mobile: d.mobile,
+    requests: d.requests || '',
+    consent: d.consent || '',
+    website: d.website || ''
+  }, document.getElementById('roomInquirySent'), reservationForm.querySelector('button[type="submit"]'));
 });
 function buildGallery(el, names, alt) {
   names.forEach((name, i) => {
@@ -1010,10 +1100,20 @@ contactInquiryForm.addEventListener('submit', e => {
   e.preventDefault();
   if (!contactInquiryForm.reportValidity()) return;
   const d = Object.fromEntries(new FormData(contactInquiryForm));
-  const timeWindow = d.startTime && d.endTime ? `${d.startTime} to ${d.endTime}` : 'Not specified';
-  const text = `Contact Inquiry\n\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\nTopic: ${d.topic}\nPreferred date: ${d.preferredDate || 'Not specified'}\nDuration: ${timeWindow}\nNumber of guests: ${d.guests || 'Not specified'}\nNotes: ${d.notes || '-'}`;
-  document.getElementById('contactInquiryStatus').hidden = false;
-  location.href = `mailto:business@radventures.ph?subject=${encodeURIComponent('Contact Inquiry: ' + d.topic)}&body=${encodeURIComponent(text)}`;
+  submitInquiry(contactInquiryForm, {
+    formType: 'contact',
+    name: d.name,
+    email: d.email,
+    phone: d.phone || '',
+    topic: d.topic,
+    preferredDate: d.preferredDate || '',
+    startTime: d.startTime || '',
+    endTime: d.endTime || '',
+    guests: d.guests || '',
+    notes: d.notes || '',
+    consent: d.consent || '',
+    website: d.website || ''
+  }, document.getElementById('contactInquiryStatus'), contactInquiryForm.querySelector('button[type="submit"]'));
 });
 
 /* ---------- Photo mosaics (data-photos="name,name,...") ---------- */
