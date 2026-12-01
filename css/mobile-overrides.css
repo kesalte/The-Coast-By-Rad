@@ -73,6 +73,8 @@
   #home .reviews-viewport {
     width: 100%;
     min-width: 0;
+    /* Inset the tall screenshot cards so they don't dominate the mobile screen. */
+    padding-inline: 9%;
   }
 
   #home .review-card {
