@@ -611,23 +611,23 @@ const MENU = {
   ],
   "Bites": [
     { t: "Waffles", i: [
-      ["The Berry Coast", 180], ["Golden Sands Caramel", 175], ["Midnight Cocoa", 175],
-      ["Nutty Shore", 175], ["Honeyed Island Banana", 175]
+      ["The Berry Coast", 180, "Golden waffle with berries"], ["Golden Sands Caramel", 175, "Waffle with caramel drizzle"], ["Midnight Cocoa", 175, "Chocolate waffle"],
+      ["Nutty Shore", 175, "Waffle topped with nuts"], ["Honeyed Island Banana", 175, "Waffle with banana and honey"]
     ]},
     { t: "Sandwiches", i: [
-      ["Sunrise Egg", 150], ["Coastal Chicken Melt", 180], ["Pier Tuna Pimiento", 175],
-      ["The RAD Clubhouse", 195], ["Golden Horizon French Toast", 175]
+      ["Sunrise Egg", 150, "Egg sandwich"], ["Coastal Chicken Melt", 180, "Warm chicken and cheese sandwich"], ["Pier Tuna Pimiento", 175, "Tuna and pimiento sandwich"],
+      ["The RAD Clubhouse", 195, "Classic stacked clubhouse"], ["Golden Horizon French Toast", 175, "Sweet French toast"]
     ]},
     { t: "Appetizers", i: [
-      ["Surfside Nuggets", 275], ["Saltwater Strings", 160], ["Pierside Fish & Chips", 275],
-      ["Gull's Wing Plate", 375], ["Tidal Crunch Calamari", 300]
+      ["Surfside Nuggets", 275, "Crispy chicken nuggets"], ["Saltwater Strings", 160, "Golden fries"], ["Pierside Fish & Chips", 275, "Battered fish with fries"],
+      ["Gull's Wing Plate", 375, "Chicken wings"], ["Tidal Crunch Calamari", 300, "Crispy fried calamari"]
     ]},
     { t: "Take-out", sub: "Take-out orders include a ₱20 \"Coast-to-Go\" packaging fee.", i: [] }
   ],
   "Pizza & Pasta": [
     { t: "Pizza", sub: "10-inch.", i: [
-      ["Fisherman's Crust", 475], ["Sunset Spice Pepperoni", 475], ["The Coast House Tuyo Special", 475],
-      ["Sailor's Crunch", 450], ["Islander's Choice", 450], ["Crust & Cheese", 450],
+      ["Fisherman's Crust", 475, "Coastal-style specialty pizza"], ["Sunset Spice Pepperoni", 475, "Pepperoni pizza with a spicy finish"], ["The Coast House Tuyo Special", 475, "Tuyo-topped house pizza"],
+      ["Sailor's Crunch", 450, "Savory loaded pizza"], ["Islander's Choice", 450, "Hawaiian-style pizza"], ["Crust & Cheese", 450, "Classic cheese pizza"],
       ["Pizza Sandbar", 375, "Three 5-inch pizzas: Sailor's Crunch, Islander's Choice, Crust & Cheese"]
     ]},
     { t: "Pasta", i: [
@@ -645,20 +645,20 @@ const MENU = {
   ],
   "Coffee & Tea": [
     { t: "Espresso drinks", sub: "Hot / iced.", i: [
-      ["Caramel Macchiato", [170, 180]], ["Americano", [150, 160]], ["Latte", [170, 180]],
-      ["Cappuccino", [170, 180]], ["Spanish Latte", [170, 180]]
+      ["Caramel Macchiato", [170, 180], "Espresso with milk and caramel"], ["Americano", [150, 160], "Espresso and hot water"], ["Latte", [170, 180], "Espresso with steamed milk"],
+      ["Cappuccino", [170, 180], "Espresso with milk and foam"], ["Spanish Latte", [170, 180], "Creamy sweet espresso drink"]
     ]},
     { t: "Coffee frappe", i: [
-      ["Black Sand Mocha", 180], ["Espresso Oreo", 180], ["Midnight Espresso", 180],
-      ["French Vanilla", 180], ["Coco Crest", 180], ["Dark Tide Jelly", 180]
+      ["Black Sand Mocha", 180, "Chocolate coffee frappe"], ["Espresso Oreo", 180, "Coffee frappe with Oreo"], ["Midnight Espresso", 180, "Bold iced espresso frappe"],
+      ["French Vanilla", 180, "Vanilla coffee frappe"], ["Coco Crest", 180, "Coconut coffee frappe"], ["Dark Tide Jelly", 180, "Coffee frappe with jelly"]
     ]},
     { t: "Non-coffee frappe", i: [
-      ["Banana Strawberry", 180], ["Cookies & Currents", 180], ["Cocoa Caramel Milk", 180],
-      ["Seafoam Matcha", 180], ["Strawberry Matcha", 180]
+      ["Banana Strawberry", 180, "Fruit frappe"], ["Cookies & Currents", 180, "Cookie frappe"], ["Cocoa Caramel Milk", 180, "Chocolate and caramel milk frappe"],
+      ["Seafoam Matcha", 180, "Creamy matcha frappe"], ["Strawberry Matcha", 180, "Strawberry and matcha frappe"]
     ]},
     { t: "Tea (Twinings)", i: [
-      ["Earl Grey", 120], ["English Breakfast", 120], ["Green Tea & Mint", 120], ["Green Tea & Lemon", 120],
-      ["Four Red Fruits", 120], ["Strawberry & Mango", 120], ["Lemon & Ginger", 120]
+      ["Earl Grey", 120, "Fragrant black tea"], ["English Breakfast", 120, "Classic black tea"], ["Green Tea & Mint", 120, "Fresh mint green tea"], ["Green Tea & Lemon", 120, "Citrus green tea"],
+      ["Four Red Fruits", 120, "Four-fruit herbal tea"], ["Strawberry & Mango", 120, "Fruit-infused tea"], ["Lemon & Ginger", 120, "Bright lemon and ginger tea"]
     ]}
   ],
   "Bar": [
@@ -1227,7 +1227,7 @@ const FAQS = [...document.querySelectorAll('#faq details')];
 const INDEX = [
   ...Object.entries(MENU).flatMap(([tab, gs]) => gs.flatMap(g => g.i.map(([n, p, note]) =>
     ({ t: n, s: 'Menu: ' + tab, k: `${note || ''} ${g.t}`, go: () => goDish(tab, n) })))),
-  ...ROOMS.map((r, i) => ({ t: r.n, s: 'Breakfast and Bed', k: r.f.join(' '), go: () => navigateToView('beds', () => openRoom(i)) })),
+  ...ROOMS.map((r, i) => ({ t: r.n, s: 'Bed & Breakfast', k: r.f.join(' '), go: () => navigateToView('beds', () => openRoom(i)) })),
   ...FAQS.map(d => ({ t: d.querySelector('summary').textContent, s: 'FAQs & Policies', k: d.textContent,
     go: () => navigateToView('faq', () => { FAQS.forEach(x => x.open = x === d); d.scrollIntoView({ block: 'center' }); }) })),
   { t: 'Events and reservations', s: 'Page', k: 'event party birthday wedding book reserve', go: () => navigateToView('events') },
